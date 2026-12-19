@@ -15,7 +15,7 @@ Run in PowerShell:
 ```powershell
 $repo = "C:\code\claude-blueprints"
 git -C $repo pull
-& (Join-Path $repo "sync.ps1") -Action install -Runtime codex
+rig sync apply --runtime codex --repo $repo
 ```
 
 Stop if the pull would overwrite uncommitted repository work. The installer

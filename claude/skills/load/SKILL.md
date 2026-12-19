@@ -1,7 +1,7 @@
 ---
 description: Pull claude-blueprints and install its shared and Claude runtime files on Windows.
 disable-model-invocation: true
-allowed-tools: Bash(git:*), Bash(powershell.exe:*), Bash(python:*)
+allowed-tools: Bash(git:*), Bash(rig:*), Bash(powershell.exe:*), Bash(python:*)
 ---
 
 # Load
@@ -14,7 +14,7 @@ must not be edited as their source.
 ```bash
 repo="C:/code/claude-blueprints"
 git -C "$repo" pull
-pwsh -NoProfile -File "$repo/sync.ps1" -Action install -Runtime claude
+rig sync apply --runtime claude --repo "$repo"
 ```
 
 Stop if the pull would overwrite uncommitted repository work. The installer

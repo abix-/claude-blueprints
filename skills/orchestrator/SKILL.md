@@ -62,7 +62,7 @@ it.
 5. Write the agreed plan on today's page: one `h2` heading per project
    (`[[project]]`), with one bullet per planned todo row, in the row's own
    words. Add each project to the page's `projects` field. Back the notebook
-   up first (`pwsh -NoProfile -File C:\code\onelog\tools\Backup-Notebook.ps1`).
+   up first (`rig backup run notebook`).
 
 ## Starting an agent
 

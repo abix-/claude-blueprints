@@ -8,7 +8,7 @@ version: "3.4"
 
 The operator's notebook, replacing OneNote. Local only. The notebook is not
 in git; the onelog app's code is (github.com/abix-/onelog, at
-C:\code\onelog). Its backup is `tools/Backup-Notebook.ps1` in that repo:
+C:\code\onelog). Its backup is `rig backup run notebook`:
 a consistent copy of the database plus the page folders, 7-Zip, encrypted,
 kept on the Synology and uploaded to Google Drive. Its design is
 `docs/backup.md` in that repo; run it before any change to the notebook.
