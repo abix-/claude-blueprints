@@ -21,6 +21,7 @@ canonical example, look in those repos.
 For ECS / Bevy code read the `bevy` skill (different idiom).
 For WGSL shaders, the `wgsl` skill. For the abixio S3 server,
 the `abixio` skill. For UE4SS Rust mod doctrine, `ueforge`.
+For shared private workspace crates (GUI, FS, Win32, SQLite, HTTP/MCP, TLS, secrets, private game sim) and the public `modforge` vs private `pane` visibility law, read the `pane` skill.
 
 ## Concurrency primitives: which to reach for
 
