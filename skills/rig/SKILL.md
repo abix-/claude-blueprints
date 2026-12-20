@@ -77,9 +77,9 @@ When a repo has `rig.toml`, drive the full lifecycle through `rig`:
 
 ## Domain Pipelines (`rig-3d`, `rig-media`, `rig-re`)
 
-- 3D and photo-to-3D: `rig 3d inspect <glb> [--materials] [--validate]`, `rig 3d blender <script.py> [-- args]`, `rig 3d prepare <src> <out>`, `rig 3d render <glb> <out> [--view iso|top|front|side|back|sheet]`, `rig 3d photo triangulate|residuals|check|zoom|overlay|panels`
+- 3D and photo-to-3D: `rig 3d inspect <glb> [--materials] [--validate]`, `rig 3d blender <script.py> [-- args]`, `rig 3d prepare <src> <out>`, `rig 3d render <glb> <out> [--view iso|top|front|side|back|sheet]`, `rig 3d photo triangulate|residuals|check|zoom|overlay|panels`, `rig 3d icons --spec <yaml|json> --out <dir>`, `rig 3d sfx hit|ambient|batch`
 - Media and MP4 forensics: `rig media moov-check <mp4> [--catalog-id ID] [--zero-map]`, `rig media repair|untrunc --broken <mp4> --good <mp4>`, `rig media grid <videos...> [--stop]`, `rig media probe <file>`
-- Binary reverse engineering: `rig re info <bin> [--imports] [--exports] [--strings]`, `rig re decompile <bin> --out <dir>`, `rig re split|search|classify|structs <all_functions.c>`, `rig re diff <a_file> <b_file>`
+- Binary reverse engineering: `rig re info <bin|apk> [--imports] [--exports] [--strings]`, `rig re apk <app.apk> [--abi ABI] [--lib SUBSTR] [--extract DIR]`, `rig re decompile <bin> --out <dir>`, `rig re split|search|classify|structs <all_functions.c>`, `rig re diff <a_file> <b_file>`
 
 ## External Plugins
 
