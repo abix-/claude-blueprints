@@ -1,0 +1,86 @@
+---
+name: "rig"
+description: "Personal operator CLI (C:\\Users\\Abix\\bin\\rig.exe, repo abix-/rig). Single entry point for builds, checks, installs, swaps, restarts, releases, multi-repo git, disk cleanup, process triage, Windows diagnostics/security/hardening, encrypted backups, config sync, AI usage/search/debate, text dehyphen, 3D/Blender/photo-to-3D, MP4/media forensics, and Ghidra/binary reverse engineering. Read before running build scripts, diagnostics, backups, or domain helper scripts."
+---
+# rig Operator CLI
+
+`rig` (`C:\Users\Abix\bin\rig.exe`, repo `C:\code\rig`, `abix-/rig`) is the single personal operator CLI across all repos and workstation workflows. Use `rig` instead of ad-hoc PowerShell/Python wrappers or bare `cargo`.
+
+Workspace layout (8 crates): `rig-core`, `rig-build`, `rig-ops`, `rig-ai`, `rig-3d`, `rig-media`, `rig-re`, and `rig`.
+
+## Global Flags and Exit Codes
+
+- `-p, --project <name>`: target `C:\code\<name>` (or `$RIG_PROJECTS_ROOT\<name>`)
+- `-C, --dir <path>`: target directory containing `rig.toml`
+- `--variant <name>`, `--profile <name>`, `--game-path <path>`, `--serial <id>`
+- `--dry-run`: print planned actions without changing files or running compilers
+- `--json`: machine-readable JSON output
+- `--hot`: stage generation-versioned hot-reload artifact (`*.gen<N+1>.dll`)
+- `--no-build`: skip compile step when installing/running/packaging
+- `--reinstall-loader`: refresh UE4SS or MelonLoader from reference install
+- Exit codes: `0` ok, `1` failed, `2` usage error, `3` locked/`refuse`, `124` stall watchdog timeout
+
+## Build, Check, Install, Swap, Release (`rig-build`)
+
+When a repo has `rig.toml`, drive the full lifecycle through `rig`:
+
+| Command | Purpose |
+| --- | --- |
+| `rig build [target]` | Build under `.cargo-build.lock` + Win32 Job Object stall watchdog; logs to `logs/rig-build.log` |
+| `rig check [target]` | Run declared verification gates (`clippy -D warnings`, tests, `android-ndk`, `dylint`, `wasm32`) |
+| `rig install [target]` | Build (unless `--no-build`), enforce lock policy (`stop`, `refuse`, `self-swap`, `--hot`), copy sidecars/PDBs, update Start Menu `.lnk` and `mods.txt` |
+| `rig run [target] [-- args]` | Install, launch detached, and wait for `health_url` if declared |
+| `rig restart [target] [-- args]` | Build, verify marker, gracefully close host/app, cold-install, launch (exe or Steam), wait for `health_url` |
+| `rig swap [target]` | Live hot-swap without stopping the host (`.gen<N+1>.dll`, `main-new.dll`, or atomic `self-swap`) |
+| `rig stop [target]` | Gracefully stop target or host game process(es) |
+| `rig test [target] [filter...]` | Run `live_test` (e.g. `nextest`) without stopping a running target |
+| `rig dist [target]` | Package built artifact + sidecars + `dist_files` into `dist/<name>.zip` |
+| `rig release [target] [--version X] [--bump] [--draft] [--no-push] [--tag-only]` | Build dist, tag `v<version>`, push, and publish GitHub release |
+| `rig uninstall [target]` | Remove installed target files and `mods.txt` entry |
+| `rig task <name> [args...]` | Run a named `[task.<name>]` from `rig.toml` |
+| `rig lock -- <cmd...>` | Run any command under `.cargo-build.lock` (replaces `k3sc cargo-lock`) |
+| `rig status` | Installed, stale, and running status for every `rig.toml` repo |
+| `rig doctor [--all]` | Toolchain, `PATH`, manifests; `--all` adds disk, hardening, git, sync, MCP, and backups |
+
+## Multi-Repo Git and Disk Cleanup (`rig-build`)
+
+- `rig git status [--dirty]`, `rig git stale`, `rig git pull [repo]`, `rig git ship [repo] -m "<msg>" [--no-check] [--all]` (skips `lotj` by safety policy)
+- `rig clean scan`, `rig clean apply [--targets a,b] [--stale-targets-days N] [--temp] [--stale-old]`
+
+## Live Triage, Diagnostics, Security, Hardening (`rig-ops`)
+
+- Processes and network: `rig ps [filter]`, `rig top [--sort cpu|ram|io] [-s N] [-n N]`, `rig port [port] [--all]`, `rig kill <pid|name> [--force]`, `rig probe <url> [-X METHOD] [-d BODY]`
+- Diagnostics:
+  - `rig diag io [-s N] [--group] [--sort ops|bytes] [--etw] [--profile-top N] [--profile-names a,b]`
+  - `rig diag crashes [--hours N] [--filter text]`
+  - `rig diag net [--hours N]`
+  - `rig diag sample [-s N] [--filter text] [--save path]`
+  - `rig diag hang <pid|name> [--stacks]`
+  - `rig diag chrome [--port 9222] [--match substr | --index N] [--seconds N] [--top N] [--raw out.cpuprofile] [--analyze file.cpuprofile]`
+- Security (read-only): `rig sec status|updates|logs|firewall|trust|apps` (`rig sec logs --onelog` checks OneLog security log coverage)
+- Workstation hardening: `rig sys brave|wsl|wlan|debloat|discord [status|apply|off|on|revert|disable|restore|watch|register|unregister]`, `rig sys startup`
+
+## Backups, Config Sync, AI, and Text (`rig-ops`, `rig-ai`)
+
+- Backups: `rig backup status`, `rig backup run [all|notebook|lotj]`, `rig backup verify [all|notebook|lotj]`
+- Config sync (`claude-blueprints` <-> `~/.claude` & `~/.agents`/`~/.codex`):
+  - `rig sync check|apply|diff|resolve [--runtime all|claude|codex] [--include instructions,skills,hooks,settings]`
+  - `rig sync mcp` (audits configured MCP servers across Claude, Codex, and Antigravity)
+- AI forensics and debates:
+  - `rig ai usage [--days N] [--agent all|claude|codex|gemini] [--by-day]`
+  - `rig ai search <query> [--days N] [--agent ...]`
+  - `rig ai sessions [--days N] [--agent ...]`
+  - `rig ai debate new|join|status|read|propose|discuss|say|force|implement|verify|done|watch`
+- Prose hygiene:
+  - `rig text dehyphen [--check] [--lang LANG] <files...>` (11 languages: `markdown`, `rust`, `python`, `csharp`, `go`, `toml`, `shell`, `js`, `wgsl`, `yaml`, `plain`)
+  - `rig text dehyphen --repo <dir> | --all-repos [--apply] [--no-push]`
+
+## Domain Pipelines (`rig-3d`, `rig-media`, `rig-re`)
+
+- 3D and photo-to-3D: `rig 3d inspect <glb> [--materials] [--validate]`, `rig 3d blender <script.py> [-- args]`, `rig 3d prepare <src> <out>`, `rig 3d render <glb> <out> [--view iso|top|front|side|back|sheet]`, `rig 3d photo triangulate|residuals|check|zoom|overlay|panels`
+- Media and MP4 forensics: `rig media moov-check <mp4> [--catalog-id ID] [--zero-map]`, `rig media repair|untrunc --broken <mp4> --good <mp4>`, `rig media grid <videos...> [--stop]`, `rig media probe <file>`
+- Binary reverse engineering: `rig re info <bin> [--imports] [--exports] [--strings]`, `rig re decompile <bin> --out <dir>`, `rig re split|search|classify|structs <all_functions.c>`, `rig re diff <a_file> <b_file>`
+
+## External Plugins
+
+Any unknown subcommand `rig <name> [args...]` dispatches to `rig-<name>` on `PATH`.

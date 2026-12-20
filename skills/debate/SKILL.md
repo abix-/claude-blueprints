@@ -239,3 +239,7 @@ records it the way the `onelog` skill records all work:
   it counts as built" not "CompletionState::Satisfied on
   BuildingSpec". the operator reads proposals cold; jargon forces
   them to open the file to understand what you mean
+
+## file-backed debates outside Claude Code
+
+When running a debate across runtimes without Claude Code `SendMessage`, use `rig ai debate` (`new`, `join`, `status`, `read`, `propose`, `discuss`, `say`, `force`, `implement`, `verify`, `done`, `watch`), which stores state under `~/.debate` (`RIG_DEBATE_DIR` to override).

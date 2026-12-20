@@ -25,13 +25,12 @@
 
 ## Development and verification
 
-- Use tests first for behavior changes. Commit useful tests to the repository.
 - Do not claim completion until the relevant build and tests pass.
 - Compiler and diagnostic errors in changed code must be resolved before committing.
 - Volume is not progress. Report verified behavior, moved design state, and remaining blockers.
 - When repeated small fixes expose related failures, stop the patch and rerun cycle. Record the symptoms in the existing todo, group them under their shared design or authority issue, update the existing plan, and implement the coherent change before another full acceptance run.
 - For repository claims, verify the source and cite the file and line. If evidence is unavailable, say that there is not enough information to assess it.
-- Use `k3sc cargo-lock` for Cargo commands. Never run bare `cargo`.
+- Use `rig` (`C:\Users\Abix\bin\rig.exe`) for builds, checks, installs, swaps, releases, diagnostics, security, backups, sync, git, clean, 3D, media, RE, and text hygiene (see `~/.agents/skills/rig/SKILL.md`); use `rig lock -- cargo ...` when no `rig.toml` exists. Never run bare `cargo`.
 - Use concise lowercase commit messages. Do not add `Co-Authored-By`. Push every completed verified commit immediately.
 - Use ASCII in code, written files, and commit messages. Unicode is allowed in terminal output.
 

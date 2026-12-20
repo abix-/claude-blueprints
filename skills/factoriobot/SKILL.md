@@ -253,8 +253,8 @@ record a surviving imperfection once and move on.
 Rerun the focused proof and affected code-level tests once; while any selected
 gameplay test lacks its mapped correction, return to tracing inside the same
 batch. When every mapped correction exists: run the complete affected set,
-broader gates, and full build once. `restart.ps1` owns the luacheck gate
-(there is no build.ps1; it was removed): after any edit to
+broader gates, and full build once. `rig -p factoriobot restart` owns the luacheck gate
+(there is no build.ps1 or restart.ps1; both were retired into `rig.toml`): after any edit to
 `mod/factoriobot/control.lua` or to Lua that Rust composes, the gate must pass
 before restart; never restart a binary that skipped it. Re-audit the authority:
 remaining bypasses, enforcement evidence, score only per the rubric. Commit
@@ -279,10 +279,10 @@ state report the same honest status; the verified change is pushed.
 
 Acceptance is forbidden until the root-cause proof failed on the bad
 implementation and passes on the shared correction, and the batch exit gate
-passed. Then one 4x acceptance attempt through `restart.ps1`, verifying the
+passed. Then one 4x acceptance attempt through `rig -p factoriobot restart`, verifying the
 recorded dependency order, completion conditions, and efficiency limits.
 
-- `restart.ps1` is the one Windows entry point: stop watch, Lua gate, build,
+- `rig -p factoriobot restart` is the one Windows entry point: stop watch, Lua gate, build,
   install binary and companion, launch the save, start the watch. Nothing
   else in that path; never gate the launch on bookkeeping (clean tree, pushed
   HEAD, hook proofs); acceptance evidence lives behind an explicit acceptance
@@ -766,8 +766,7 @@ python scripts/wasted_rows.py <file-or-assembled-hexagon>.json [--box X0 X1 Y0 Y
 
 ## Commands
 
-- There is NO build.ps1 (removed; stale references cost a real session
-  2026-07-31). `restart.ps1` is the ONE lifecycle script: it stops the watch,
+- There is NO build.ps1 or restart.ps1 (retired into `rig.toml`). `rig -p factoriobot restart` is the ONE lifecycle command: it stops the watch,
   runs the luacheck gate (the `lua_check::` tests in the library test binary:
   every Lua chunk Rust composes plus `mod/factoriobot/control.lua`, same
   luacheck binary as jbot: `%USERPROFILE%\Downloads\Programs\luacheck.exe` or
@@ -777,8 +776,8 @@ python scripts/wasted_rows.py <file-or-assembled-hexagon>.json [--box X0 X1 Y0 Y
   `--enable-lua-udp=<port>` (25002 unless `FACTORIOBOT_UDP_GAME_PORT` says
   otherwise); without that switch the mailbox has no wire and the bot sees no
   game. `-BuildOnly` stops after install without launching the game or watch. NEVER hand-copy the exe: a
-  running watch locks it and `restart.ps1` owns stopping the watch.
-- Tests only: `k3sc cargo-lock check | test`, never bare cargo.
+  running watch locks it and `rig -p factoriobot restart` (or `rig -p factoriobot stop`) owns stopping the watch.
+- Tests only: `rig -p factoriobot check` or `rig lock -- cargo test`, never bare cargo.
 - Per-test timing and the 10-second rule (operator-locked 2026-08-15):
   `k3sc cargo-lock nextest run --test all` prints every test's
   wall-clock time and CANCELS any test over 10 seconds as a failure
@@ -813,12 +812,12 @@ python scripts/wasted_rows.py <file-or-assembled-hexagon>.json [--box X0 X1 Y0 Y
   eight per 20 ms because the game drains its socket once per tick and a
   burst lost its tail on every resend (commit 56f1ce3, proof test
   `a_book_sized_request_survives_a_per_tick_drain_with_a_small_socket_buffer`).
-  Needs the watch running on the current build: `restart.ps1` first after a
+  Needs the watch running on the current build: `rig -p factoriobot restart` first after a
   Rust change.
 - Game setup: in Factorio's config.ini [other] section, uncomment
   local-rcon-socket and local-rcon-password, then host via Multiplayer, Host
   New Game. RCON listens only while hosting, including solo.
-- Development restart: `restart.ps1` (default save `factoriobot-going-space.zip`,
+- Development restart: `rig -p factoriobot restart` (default save `factoriobot-going-space.zip`,
   hidden watch). Pass `-Save NAME.zip` for another save, `-Checkpoint` or
   `-Milestone` for autosave resume points, `-Hypothesis "..."` to label a
   deliberate change in the attempt catalog (`FACTORIOBOT_HYPOTHESIS`),
@@ -826,7 +825,7 @@ python scripts/wasted_rows.py <file-or-assembled-hexagon>.json [--box X0 X1 Y0 Y
   luacheck gate), `-NoWatch` to host without the watch, and runner parameters
   (`-Gate`, `-AttemptBudget`, `-NoProgressMinutes`, `-PracticeSpeed`) for
   attempt batches.
-- For a Steam install, `restart.ps1` must use
+- For a Steam install, `rig -p factoriobot restart` must use
   `Steam.exe -applaunch 427520 --host <save>`; direct Steam-build
   `factorio.exe --host` triggers Steam's interactive custom-arguments
   confirmation. Non-Steam builds launch directly.
@@ -1067,7 +1066,7 @@ python scripts/wasted_rows.py <file-or-assembled-hexagon>.json [--box X0 X1 Y0 Y
 
 - **ALWAYS luacheck before shipping.** Same doctrine as jbot lint-before-swap:
   after edits to `mod/factoriobot/control.lua` or to Lua that Rust composes,
-  the `lua_check` gate must pass; `restart.ps1` runs it unless `-SkipBuild`.
+  the `lua_check` gate must pass; `rig -p factoriobot restart` runs it unless `--no-build`.
   Never restart a binary that skipped it.
   Fragile: stray `end`, blank lines after `\` string continuations, and
   missing `{BUILDING_RECORDS}` injects have each broken live RCON.

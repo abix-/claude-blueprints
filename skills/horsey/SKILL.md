@@ -377,3 +377,8 @@ Loop: edit `bestiary/genes-extended.xml` -> `horsey-play` relaunch+inject -> val
 Open blockers for "add content and see it in game" (see todo):
 - **D2/D2.5/D2.6/D2.7** (per-pop weight extension via `pop-extended.xml`): without this, freshly spawned horses have ext-allele = 0. Set per-horse alleles via HTTP until shipped.
 - **D4** (save sidecar): ext alleles don't survive save/load until D4 detour targets are armed; currently unsafe-to-arm.
+
+## Build and Reverse Engineering (`rig`)
+
+- Build, install, and swap via `rig -p modforge build|install|swap horsey` (uses `rig.toml`).
+- Binary and Ghidra decompilation pipelines use `rig re`: `rig re info <exe> [--imports] [--exports] [--strings]`, `rig re decompile <exe> --out <dir>`, `rig re split|search|classify|structs <all_functions.c>`, and `rig re diff <save_a> <save_b>`.

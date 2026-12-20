@@ -17,20 +17,18 @@ claude-blueprints/
   scripts/            # Supporting scripts referenced by skills
   wezterm/            # WezTerm config
   archive/            # Unfinished or retired work (see archive/*/STATUS.md)
-  sync.ps1            # Install and compare: the one sync tool (see sync.md)
-  sync.md             # What sync.ps1 does, in full
+  sync.md             # Sync contract (implemented by `rig sync`)
 ```
 
 ## Quick Setup
 
 ```powershell
 git clone https://github.com/abix-/claude-blueprints.git
-Set-Location .\claude-blueprints
-.\sync.ps1 -Action install
+rig sync apply --include instructions,skills
 ```
 
-Use `-Runtime claude` or `-Runtime codex` for one runtime, and `-Include` to
-narrow to `skills`, `hooks`, `settings` or `instructions`. A bare `.\sync.ps1`
+Use `--runtime claude` or `--runtime codex` for one runtime, and `--include` to
+narrow to `skills`, `hooks`, `settings` or `instructions`. `rig sync check`
 checks everything and changes nothing. Shared
 skills install into each runtime's supported skill location. Edit this
 repository, commit, push, then run the matching load skill to apply locally.
@@ -191,10 +189,10 @@ The GitHub issue skills (`/issue`, `/n`, `/review`, `/approve`, `/reject`) are d
 
 | Script | Description |
 |--------|-------------|
-| [dehyphen.py](scripts/dehyphen.py) | Strip em-dashes and double-hyphens from prose |
-| [chrome_cpu_profile.py](scripts/chrome_cpu_profile.py) | Capture CPU profiles from a running Chrome |
 | [google_search.py](scripts/google_search.py) | Headless Google search helper |
 | [1note.ps1](scripts/1note.ps1) | OneNote COM reader (used by `/1note`) |
+
+Retired scripts absorbed into `rig` (`C:\Users\Abix\bin\rig.exe`): `sync.ps1` (`rig sync`), `dehyphen.py` / `dehyphen_sweep.py` (`rig text dehyphen`), `debate.ps1` (`rig ai debate`), and `chrome_cpu_profile.py` (`rig diag chrome`).
 
 ## Settings Highlights
 

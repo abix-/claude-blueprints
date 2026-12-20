@@ -1,6 +1,6 @@
 ---
 name: "python"
-description: "Python standards and the Python environment on this Windows machine. Sourced from abixio/tests, abixio/build.py, endless/scripts, and claude-blueprints/scripts. Read when running Python or writing scripts."
+description: "Python standards and the Python environment on this Windows machine. Sourced from abixio/tests, endless/scripts, and claude-blueprints/scripts. Read when running Python or writing scripts."
 ---
 # Python
 
@@ -22,11 +22,10 @@ installed system-wide. Pin requirements at the top of a script in a
 
 ## When Python is the right tool
 
-- One-off scripts and build glue (`abixio/build.py` shells out to cargo).
+- One-off scripts and quick glue (recurring build/ops/text tools belong in `rig`, which absorbed `abixio/build.py`, `dehyphen.py`, and `chrome_cpu_profile.py`).
 - BRP / HTTP clients where stdlib is enough (`endless/scripts/brp.py`).
 - Test harnesses (`abixio/tests/e2e.py`).
-- Text munging tools where `re` + `pathlib` is shorter than bash
-  (`scripts/dehyphen.py`).
+- Short text munging prototypes where `re` + `pathlib` is shorter than bash.
 
 Reach for Go or Rust when: cold start matters, a single binary is
 needed, types/lifetimes matter, perf hot path.
@@ -190,8 +189,8 @@ resp = json.loads(urllib.request.urlopen(req, timeout=5).read())
 
 Scripts should be safe to re-run. Examples:
 
-- `dehyphen.py` rewrites prose; running twice on a clean file is a no-op.
-- `build.py` overwrites the exe in place; no leftover state.
+- Prose rewriters (like `rig text dehyphen`, formerly `dehyphen.py`): running twice on a clean file is a no-op.
+- Binary installers (like `rig install`, formerly `build.py`): overwrite atomically in place; no leftover state.
 - Avoid scripts that append-only to a file without a header / dedup.
 
 ## Performance

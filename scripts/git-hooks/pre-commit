@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Pre-commit hook: block prose em-dash / double-hyphen violations.
 #
-# Runs scripts/dehyphen.py --check on staged files (only the file types
-# the script knows: .md, .rs, .py, .cs, .go, .toml, .sh, .bash, .js,
+# Runs `rig text dehyphen --check` on staged files (only the file types
+# dehyphen supports: .md, .rs, .py, .cs, .go, .toml, .sh, .bash, .js,
 # .ts, .tsx, .jsx, .mjs, .cjs, .wgsl, .yaml, .yml, .txt, .rst).
 # Exits non-zero if any staged file would change after a dehyphen run.
 #
@@ -12,38 +12,36 @@
 #   cp scripts/git-hooks/pre-commit <repo>/.git/hooks/pre-commit
 #   chmod +x <repo>/.git/hooks/pre-commit
 #
-# The hook expects to find dehyphen.py via DEHYPHEN env var, OR by
-# searching upward from the hook's location, OR at the conventional
-# C:/code/claude-blueprints/scripts/dehyphen.py path. Override with
-# DEHYPHEN=/abs/path/to/dehyphen.py.
+# Locates rig via RIG env var, PATH, or ~/bin/rig.exe.
 
 set -e
 
-DEHYPHEN="${DEHYPHEN:-}"
-if [ -z "$DEHYPHEN" ]; then
-    for candidate in \
-        "/c/code/claude-blueprints/scripts/dehyphen.py" \
-        "C:/code/claude-blueprints/scripts/dehyphen.py" \
-        "$HOME/code/claude-blueprints/scripts/dehyphen.py" \
-        "$(git rev-parse --show-toplevel)/../claude-blueprints/scripts/dehyphen.py"
-    do
-        if [ -f "$candidate" ]; then
-            # Resolve to canonical absolute path so error messages don't
-            # show traversals like `<repo>/../claude-blueprints/scripts/...`.
-            DEHYPHEN="$(cd "$(dirname "$candidate")" && pwd)/$(basename "$candidate")"
-            break
-        fi
-    done
+RIG="${RIG:-}"
+if [ -z "$RIG" ]; then
+    if command -v rig >/dev/null 2>&1; then
+        RIG="$(command -v rig)"
+    else
+        for candidate in \
+            "$HOME/bin/rig.exe" \
+            "/c/Users/Abix/bin/rig.exe" \
+            "C:/Users/Abix/bin/rig.exe"
+        do
+            if [ -f "$candidate" ]; then
+                RIG="$candidate"
+                break
+            fi
+        done
+    fi
 fi
 
-if [ -z "$DEHYPHEN" ] || [ ! -f "$DEHYPHEN" ]; then
-    echo "pre-commit (dehyphen): dehyphen.py not found." >&2
-    echo "Set DEHYPHEN=/path/to/dehyphen.py to enable the check." >&2
+if [ -z "$RIG" ]; then
+    echo "pre-commit (dehyphen): rig not found on PATH or ~/bin/rig.exe." >&2
+    echo "Set RIG=/path/to/rig.exe to enable the check." >&2
     exit 0  # skip rather than block when the tool is unavailable
 fi
 
 # Collect staged files (added, copied, modified, renamed). Filter by
-# extension to the set dehyphen.py supports.
+# extension to the set `rig text dehyphen` supports.
 mapfile -t staged < <(
     git diff --cached --name-only --diff-filter=ACMR -z \
         | tr '\0' '\n' \
@@ -55,21 +53,21 @@ if [ ${#staged[@]} -eq 0 ]; then
     exit 0
 fi
 
-violators=()
+existing=()
 for f in "${staged[@]}"; do
-    [ -f "$f" ] || continue
-    result=$(python "$DEHYPHEN" --check "$f" 2>&1 || true)
-    if echo "$result" | grep -q "prose violation"; then
-        violators+=("$result")
-    fi
+    [ -f "$f" ] && existing+=("$f")
 done
 
-if [ ${#violators[@]} -ne 0 ]; then
+if [ ${#existing[@]} -eq 0 ]; then
+    exit 0
+fi
+
+if ! output=$("$RIG" text dehyphen --check "${existing[@]}" 2>&1); then
     echo "pre-commit (dehyphen): prose violations in staged files:" >&2
-    printf '  %s\n' "${violators[@]}" >&2
+    printf '%s\n' "$output" | grep "prose violation" | sed 's/^/  /' >&2 || printf '%s\n' "$output" >&2
     echo "" >&2
     echo "Fix:" >&2
-    echo "  python $DEHYPHEN <files>     # rewrite" >&2
+    echo "  rig text dehyphen <files>     # rewrite" >&2
     echo "  git add <files>" >&2
     echo "  git commit                    # retry" >&2
     echo "" >&2

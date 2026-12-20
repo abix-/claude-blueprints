@@ -12,7 +12,7 @@ Bump version, run regression tests, build, tag, and publish.
    - `timberbot/src/Timberbot.csproj` (`<Version>`)
    - `timberbot/src/manifest.json` (`"Version"`)
 
-2. **Build** -- `cd timberbot/src && dotnet build`
+2. **Build**: `rig -p TimberbornMods build` (runs `dotnet build` under `rig.toml`).
 
 3. **Test**. Requires game running with Iron Teeth day-5 save:
    - `python timberbot/script/test_validation.py`
@@ -23,7 +23,7 @@ Bump version, run regression tests, build, tag, and publish.
    - `git commit -m "v$ARGUMENTS"`
    - `git push`
 
-5. **Release** -- `python timberbot/script/release.py --release`
+5. **Release**: `rig -p TimberbornMods release --version $ARGUMENTS` (builds dist, tags `v$ARGUMENTS`, pushes, and publishes the GitHub release).
 
 6. **Release notes**. Update via `gh release edit`:
    - Flat list only. No headers, no grouping, no summary line. Just `- [tag] description` lines
@@ -47,4 +47,4 @@ Bump version, run regression tests, build, tag, and publish.
 - C# mod: `timberbot/src/`
 - Python client: `timberbot/script/timberbot.py`
 - Test suite: `timberbot/script/test_validation.py`
-- Release script: `timberbot/script/release.py`
+- Release CLI: `rig -p TimberbornMods release` (uses `rig.toml`)

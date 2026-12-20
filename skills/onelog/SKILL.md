@@ -1,6 +1,6 @@
 ---
 name: onelog
-description: "onelog, the operator's local notebook: personal knowledge base, project tracker, and daily log, its pages in a SQLite database read and written through the onelog app's MCP tools. How all work is recorded and handled: a project's todo rows, the repo's docs/changelog.md, the daily page, cleaning up a todo, finishing work. Use when the operator asks to note, log, look up, or track anything, when starting or finishing work, when recording what was done today, for /todo, /changelog, /done or a cleanup of done todo items, or when migrating OneNote pages."
+description: "onelog, the operator's notebook (todo rows, daily page, changelog). Use to note, look up or track anything, and when starting or finishing work; covers /todo, /changelog and /done."
 user_invocable: true
 version: "3.4"
 ---
@@ -38,7 +38,9 @@ there, onelog is not running: say so and ask the operator to open it.
 | search every page | `search` |
 | a project's features table | `features`, `set_feature`, `remove_feature` |
 | a project's todo, or every project's | `todo`, `todo_add`, `todo_change`, `todo_check`, `todo_finish` (see Todo) |
+| a project's roles (see Roles under Project page) | `roles`, `set_role`: `project` (or `section` and `page` for a template), `role`, `pages`, `default`, `uses`, `blocks`, `tools`, `wakes`, `guards`, `watch`; `role`: one role as JSON, its template merged in; `remove_role`: `project`, `role` |
 | set one field of a page: its title, page_section, rank or status | `set_field`: `section`, `page`, `field`, `value` (left out clears it) |
+| move a page to another section, with its pictures and files | `move_page`: `section`, `page`, `to` (the section must exist; private and daily pages are not moved) |
 | open a page in the window | `open_page` |
 
 A page is named by its section and its name: `read_page` with section
@@ -200,10 +202,10 @@ batch.
   heading saying what is starting, beginning `In progress:`. Work across
   several projects gets each project's heading and bullet as that project's
   work starts.
-- **Finishing work.** When the row's Done when test passes: `todo_check`,
-  `todo_finish`, the changelog row in the repo, commit and push; then the
-  daily bullet is rewritten (`read_page`, `write_page`) to say what was done,
-  with its commit, and loses `In progress:`.
+- **Finishing work.** When the row's Done when test passes: commit and push
+  the code, then `todo_check` the row (it stays in its todo, completed);
+  then the daily bullet is rewritten (`read_page`, `write_page`) to say what
+  was done, with its commit, and loses `In progress:`.
 - **Stopped part way.** The row stays open and the bullet says where the
   work stopped and what is left.
 - **Picking up after a break or compaction.** Read today's daily page and
@@ -226,24 +228,76 @@ proven is not 10. Set and change rows with the app's `set_feature` and
 `remove_feature` tools (`features` reads them); update the table whenever
 the project's work changes it.
 
-A project's todo is on its page, in the `todo` field, kept through the todo
-tools by the Todo rules below. Its changelog stays in the repo as
-`docs/changelog.md`, by the Changelog rules below, since it records the work
-done there; the page names the repo in `folder` and the app shows the
-changelog on the page. One writer for each: onelog keeps the todo, the repo
-keeps the changelog. Each row has a box. The Claude agent working
-a row runs its Done when test, checks it (`todo_check`), takes it off
-(`todo_finish`, which refuses an unchecked row), writes the changelog row in
-the repo, then commits and pushes; a row the operator checked by hand waits
-checked for the next agent. The page is one column: features, the page's
-boxes, the todo, then the changelog, each folding away. The Tasks view
-gathers every project's rows, by `rank` then priority. Every modforge mod has
-its own page and so its own todo; the changelog is modforge's. A project
-whose repo still has a `docs/todo.md` has not been moved yet
-(`onelog-import todos` moves it).
+A project's todo is its page's `todo` widget, kept through the todo tools by
+the Todo rules below. Any page can hold a todo widget (a game character's
+page, such as lotj/bex or lotj/ryn-character-sheet for Kesso, holds its
+own).
+
+One todo, no moving (operator 2026-10-24: "when its done we just mark it as
+complete ... filters that hide completed work ... boom one todo. no
+moving"; "onelog should be the only record"). A row is finished by checking
+it (`todo_check`) once its Done when passes, with the proof in its Done when.
+The checked row stays in its todo with its added, edited and completed
+(`done_at`) times; the todo widget's Completed box (`todo_set`
+`show_completed`) shows the checked rows and is off by default. A finished
+row is never copied anywhere: no Changelog table on a page, no row in a
+repo's changelog. A row the operator checked by hand is finished the same
+way. The page is one column: features, the page's boxes and its todo. The
+Tasks view gathers every project's rows, by `rank` then priority. Every
+modforge mod has its own page and so its own todo. A project whose repo
+still has a `docs/todo.md` has not been moved yet (`onelog-import todos`
+moves it).
 
 The daily page still records what was done each day under the project's
 heading; find a project's days with `search` for `[[<name>]]`.
+
+### Roles
+
+A role is a role widget on a project page: a name, whether it is the
+project's default, and the pages, by name, that a session in that role
+needs in its context (operator 2026-11-17: "roles are tied to projects. some
+projects have multiple roles. all defined inonelog on porject page widgets";
+"no role if no role ... we should be able to go vnailla. theres should be
+default for each and some way for claude sto change their own when told by
+orchestrator"). Keep them with `roles`, `set_role` and `remove_role`; a
+project has at most one default, and `set_role` refuses a page not in the
+notebook. The format is in `docs/schema.md`, Role widgets.
+
+The onelog mod (`C:\code\onelog\mod`) gives a session its role:
+
+- A session starts in its project's default role, or in no role when the
+  project has no roles or no default. No role puts nothing in.
+- The role's pages go into the context when they are not in it: at the
+  start, after a reload and after a compaction.
+- The band above the prompt shows `role: <name> (n/m pages in context)`,
+  yellow when a page is not in, or `role: none`.
+- `/role` shows the role, `/role <name>` switches it, `/role none` goes to
+  no role. The model's own tool `session_role` does the same: with no role
+  it reports, with a role it switches. An orchestrator tells a session to
+  switch, and the session calls `session_role` itself.
+
+A role also carries values the mod acts on (operator 2026-11-17: "we only
+need one mod, it shoudl all be handled in the roles of the mod"; "so we can
+define a configuration template for the widget then apply that as needed to
+the various projects right?"; "eand exposed totrough MCP ofc"). Every field
+is in `docs/schema.md`, Role values and templates:
+
+- `blocks`: a pattern, the tools and folders it applies to, and the refusal
+  text. A matching call is refused with `onelog role <name> refused this`.
+- `tools`: commands the role gives the model as `mcp__onelog-mod__<name>` tools.
+- `wakes`: an MCP tool polled on a timer; a matching answer starts a turn
+  with its text.
+- `guards`: MCP tools only a session in this role may call.
+- `watch`: the mod's watchers that are code, not values. `jbot` is the
+  only one: the game watch, row turns, onelog alerts, and the build, swap,
+  rustperf, replay and watch_status tools (the old jbot-mcp-only mod).
+- `uses`: a template page (a role widget on a page in `templates`) whose
+  values come first; the role's own come after. Change a template once and
+  every role that uses it changes. lotj's worker uses `templates/role-jbot`,
+  which holds the jbot refusals and `watch: [jbot]`.
+
+To change what a project's sessions are refused or given, change the role
+or its template with `set_role`; never edit the mod for it.
 
 ## Todo
 
@@ -259,7 +313,8 @@ ask the operator to open it.
 | add a row | `todo_add`: `project`, `priority`, `system`, `todo`, `done_when` |
 | change a row | `todo_change`: `project`, `todo` (the row as it is), then any of `priority`, `system`, `new_todo`, `done_when` |
 | check a row once its Done when test passes | `todo_check`: `project`, `todo` (`done: false` unchecks it) |
-| take a checked row off | `todo_finish`: `project`, `todo` (refuses an unchecked row) |
+| show or hide a todo's checked rows | `todo_set`: `project` (or `section` and `page`), `show_completed` |
+| take a row off: an open row the work no longer needs (superseded or wrong), or rarely a checked row (a checked row is the record) | `todo_finish`: `project`, `todo` |
 | order the projects | `set_field`: section `projects`, `page`, field `rank`, `value` (1 first) |
 
 The project is its project page's name (`list_projects`): the repo name
@@ -304,7 +359,7 @@ These rules govern every project's todo. Follow them exactly.
   category or a made-up name.
 - The Todo is the instruction alone, with no checkbox in its text: `Do the
   thing`. The row's box shows its state: unchecked is open, checked is done
-  and proven, waiting to be moved to the changelog.
+  and proven, kept in place with its completed time.
 - The todo is the ordered work plan. Before changing source code, split the
   work into the concrete rows required to finish it.
 - Each row is exactly one action that can be started, completed, and proved in
@@ -324,98 +379,53 @@ These rules govern every project's todo. Follow them exactly.
 - `Update the todo` means change affected rows only. Do not add status
   paragraphs, percentages, summaries, diaries, or evidence dumps.
 - The Claude agent working a row finishes it, in this order: do the work; run
-  the Done when test and see it pass; `todo_check` the row; `todo_finish`
-  takes it off; record it as a row in the repo's `docs/changelog.md` (see
-  Changelog); commit the code and the changelog row together and push. A
-  project with no repo records it on today's daily page instead
-  (`todo_finish` says which).
-- A row the operator checked by hand stays checked on the page. The next
-  agent working that project moves it to the changelog the same way.
+  the Done when test and see it pass; commit the code and push; `todo_check`
+  the row. That is all: the checked row is the record. Never `todo_finish`
+  it, never copy it to a changelog, a Changelog table or the daily page.
+- A row the operator checked by hand stays checked on the page; nobody
+  moves it.
 
 ### Todo operations
 
 - `/todo` with no args: show the project's rows.
 - `/todo add <description>`: `todo_add`. Ask for priority and system if not
   obvious from context.
-- `/todo done <row>`: before moving a completed row, read the project's design
+- `/todo done <row>`: before checking a row, read the project's design
   docs (`docs/design.md`, `docs/authority.md`, `docs/construction.md`, or
   whatever the project uses) and verify the row's "Done when" claim aligns
   with the documented design. Check for sabotage: new competing models,
   undocumented abstractions, or state changes beyond what the row describes.
   Report the alignment verdict and wait for operator approval. On approval,
-  `todo_check` and `todo_finish` the row and add the changelog row. Process
-  one row at a time.
+  `todo_check` the row. Process one row at a time.
 - `/todo reprioritize`: reassign priorities based on current state with
   `todo_change`.
 
 ### Multi-crate workspaces
 
 Each modforge mod has its own project page (named after its folder) and so
-its own todo; cross-cutting work goes on the `modforge` page. The changelog
-is always repo-wide (`docs/changelog.md`), never per-crate.
+its own todo; cross-cutting work goes on the `modforge` page.
 
-The todo needs no commit: onelog saves it. Commit the changelog when a row
-was recorded there, and push.
+The todo needs no commit: onelog saves it.
 
 ## Changelog
 
-Each repo records its completed work in `docs/changelog.md`. If the file does
-not exist, create it with the header and rules below.
+Finished work is recorded once: as the checked row in its onelog todo, with
+its completed time and proof (see Todo). A repo keeps only a version
+changelog (operator 2026-10-24): what each released version ships, written
+when a version is released. It is never a row per finished todo row and
+never a daily table. A repo's existing `docs/changelog.md` daily tables are
+history: read them, add no rows to them. A character page keeps no
+Changelog table; its checked todo rows are the record.
 
-### When asked to record or show the changelog (`/changelog`)
+### When asked to show the changelog (`/changelog`)
 
-1. Read `docs/changelog.md`.
-2. If the operator gave an argument (e.g. `/changelog add fixed the harmony
-   bridge`), add a row to today's table as described below.
-3. With no argument, show today's table (or the most recent day) and ask what
-   to record.
-
-### File format
-
-The file starts with a short header block, then daily tables newest first. The
-header must include:
-
-```markdown
-# <project name> changelog
-
-## Changelog rules
-
-<the rules below, verbatim>
-```
-
-When creating a new `docs/changelog.md`, copy the rules section below into it
-verbatim so every project carries the same instructions.
-
-### Changelog rules
-
-These rules govern `docs/changelog.md`. Follow them exactly.
-
-- Each day has exactly one `## YYYY-MM-DD` heading and exactly one table below
-  it.
-- Every daily table has exactly three columns: `System`, `Item`, and
-  `Done when`.
-- Start every Item with `[x]`. No preceding hyphen. Changelog rows are
-  completed work only.
-- Never combine completed items into one changelog row. Never replace them with
-  a summary paragraph, grouped bullet, status paragraph, or count.
-- When recording a completed todo row, copy its System into `System`, its
-  completed instruction into `Item`, and its completion proof into `Done when`.
-- Verify the exact result before adding the changelog row.
-- Leave unfinished work in the todo. Do not add partial work to the changelog.
-- Put new days above older days. Add rows to the existing table when that date
-  already exists. Never create a second heading or second table for the same
-  day.
-- Use plain terms. Do not use vague descriptions, invented language, or design
-  essays.
-
-### Changelog operations
-
-- `/changelog` with no args: show the most recent day's table.
-- `/changelog add <description>`: add a row to today's table. Ask for system
-  if not obvious from context. Create today's heading if it does not exist.
-- `/changelog show <date>`: show a specific day's entries.
-
-After any change, commit `docs/changelog.md` and push.
+- `/changelog` with no args: show the project's checked todo rows (`todo`
+  lists them after the open ones), and the repo's version changelog if it
+  has one.
+- `/changelog add <description>`: say that finished work is a checked todo
+  row now, and offer to add and check the row.
+- `/changelog show <date>`: the rows whose `done_at` is that day; the
+  `todo` tool does not print times, `read_page` does.
 
 ## Cleaning up a todo
 

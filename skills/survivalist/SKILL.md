@@ -56,8 +56,8 @@ Never open a parallel plan, status, or scores file. Update the owning doc.
 
 1. Change Rust in `survivalist-mod/src` (one file per pillar: war, growth,
    horde, quality, upgrade, scavenge, storyteller, and so on).
-2. Deploy with `survivalist-mod/scripts/build_and_deploy.ps1
-   [-ModName SurvivalistTweaks] [-Hot]`.
+2. Deploy with `rig -p modforge install survivalist` (or
+   `rig -p modforge swap survivalist` / `--hot` for hot-reloadable changes).
 3. The operator drives the game and reports: "game closed", "loaded",
    "redeploy". Say plainly which of those the change needs. Quit to menu does
    NOT unload mod DLLs; only a story switch does, so a full restart is the

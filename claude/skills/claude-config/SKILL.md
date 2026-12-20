@@ -19,25 +19,26 @@ version: "2.7"
 
 ## Sync
 
-`sync.ps1` in claude-blueprints is the one tool that installs this repository
-over the live runtime directories and reports what differs. `Get-Help
-.\sync.ps1 -Full` prints the whole contract; `sync.md` has the long form.
+`rig sync` (`C:\Users\Abix\bin\rig.exe`) is the one tool that installs this repository
+over the live runtime directories and reports what differs (replacing the retired `sync.ps1`).
 
 ```powershell
-.\sync.ps1                                   # check everything, both runtimes
-.\sync.ps1 -Action install                   # write the repo over the live files
-.\sync.ps1 -Action install -Runtime claude   # Claude only
-.\sync.ps1 -Include settings,hooks           # only those kinds
-.\sync.ps1 -Action resolve                   # decide each difference by hand
+rig sync check                                   # check everything, both runtimes
+rig sync apply                                   # write the repo over the live files
+rig sync apply --runtime claude                  # Claude only
+rig sync apply --include instructions,skills     # only those kinds
+rig sync diff                                    # show line diffs
+rig sync resolve                                 # decide each difference by hand
+rig sync mcp                                     # audit MCP servers across Claude, Codex, Antigravity
 ```
 
-Three actions. `check` compares and changes nothing, exiting non-zero if
-anything differs. `install` copies the repository over the live files, skipping
+Actions: `check` compares and changes nothing, exiting non-zero if
+anything differs. `apply` copies the repository over the live files, skipping
 identical ones. `resolve` walks each difference, shows the diff, and asks per
 file, and it is the only way a hand edit gets promoted back into git.
 
-Every parameter defaults to everything, so a bare run checks all kinds for both
-runtimes. `-Include` narrows to `skills`, `hooks`, `settings` or `instructions`.
+Every parameter defaults to everything, so `rig sync check` checks all kinds for both
+runtimes. `--include` narrows to `skills`, `hooks`, `settings` or `instructions`.
 
 It compares by content, never by timestamp. Timestamps only decide the wording,
 `REPO-NEWER` against `LOCAL-NEWER`, once the bytes already differ. Nothing on

@@ -271,8 +271,8 @@ only when asked. Tests stay debug (they are not what runs).
   program does not have. On 2026-10-17 a debug profile of onelog
   could not be compared with a release one, so the chart fix's gain
   could not be measured cleanly.
-- One build everywhere. The task manager, the scripts (`jbotctl swap`,
-  topside `build.ps1`) and Claude all start the same exe, so a fix
+- One build everywhere. The task manager, `rig` (`rig swap`,
+  `rig run`, `rig restart`), and Claude all start the same exe, so a fix
   tested by one is the fix the others run.
 
 **Why this profile.** The release build is rebuilt all day, so it must
@@ -306,8 +306,8 @@ is kept.
 
 | Build | When | Command |
 |---|---|---|
-| Fast build | every day, everything we run (task manager, `jbotctl swap`, `build.ps1`) | `k3sc cargo-lock build --release` |
-| Release build for handing out | once, for a program given to others | `CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 CARGO_PROFILE_RELEASE_STRIP=symbols k3sc cargo-lock build --release --target-dir target/ship` |
+| Fast build | every day, everything we run (`rig build`, `rig swap`, `rig restart`) | `rig build` (or `rig lock -- cargo build --release`) |
+| Release build for handing out | once, for a program given to others | `CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1 CARGO_PROFILE_RELEASE_STRIP=symbols rig lock -- cargo build --release --target-dir target/ship` |
 
 `--target-dir target/ship` keeps the handing-out build apart: changed
 profile settings rebuild every crate, and in `target/` that would throw
@@ -763,6 +763,23 @@ Know what each std type costs. Pick deliberately.
 - **In hot paths, count allocations.** Use `dhat-rs` to see exact
   call counts per stack. Often the answer is "preallocate once and
   reuse."
+
+## Building, checking, installing & running (`rig`)
+
+**`rig` (`C:\Users\Abix\bin\rig.exe`, repo [`abix-/rig`](https://github.com/abix-/rig)) is the single canonical build/check/install/run CLI across all repos.**
+When a repo has a `rig.toml`, use `rig` instead of inventing `cargo build`, PowerShell copy scripts, or `build.py` invocations:
+
+- `rig check [target]`: runs declared gates (`clippy -D warnings`, tests, `android-ndk`, `dylint`, `wasm32`) under `.cargo-build.lock` + Win32 Job Object stall watchdog.
+- `rig build [target]`: builds via Cargo JSON artifact resolution (or `mod` + `dotnet` shim, `wasm-pack`, `android-ndk`, `go`, `dylint`) with logs in `logs/rig-build.log`.
+- `rig install [target]`: builds (unless `--no-build`), enforces Windows lock policy (`stop` exact-path, `refuse` exit `3`, `self-swap`, or `--hot` `.gen<N+1>.dll`), copies sidecars/PDBs, updates Start Menu `.lnk` and UE4SS `mods.txt`.
+- `rig restart [target]`: builds, verifies `verify_marker`, gracefully closes host/app (`WM_CLOSE`, then force kill fallback), cold-installs (wiping stale `.gen*`/`main-new.dll`), launches (exe or `steam://rungameid/<id>`), and waits for `health_url` (`GET` or `POST` JSON ping).
+- `rig swap [target]`: live hot-swap without stopping the host (`.gen<N+1>.dll`, UE4SS `main-new.dll`, or atomic `self-swap`).
+- `rig stop [target]`: gracefully closes the running target or host game process(es).
+- `rig run [target]` / `rig test [target]` / `rig dist [target]` / `rig release [target]` / `rig uninstall [target]` / `rig task <name> [args]`: detached launch + HTTP `health_url` wait, live `nextest` without stopping the running app, zip or standalone-dir dist packaging, tag + GitHub release, clean mod removal, and named repo tasks (`--reinstall-loader` refreshes UE4SS/MelonLoader).
+- `rig lock -- <cmd>`: drop-in replacement for `k3sc cargo-lock` using the same `.cargo-build.lock`.
+- `rig status` / `rig doctor [--all]`: checks toolchain availability, validates every `rig.toml`, and flags stale or missing binaries in `C:\Users\Abix\bin`.
+- Cross-repo invocation: `rig -p <project> <verb>` or `rig -C <dir> <verb>`; pass `--dry-run` or `--json` for machine-readable output (exit codes: `0` ok, `1` fail, `2` usage, `3` locked/`refuse`, `124` stall).
+- Raw `cargo test <single_test>` / `cargo check` remain fine for fast inner-loop coding.
 
 ## When in doubt
 

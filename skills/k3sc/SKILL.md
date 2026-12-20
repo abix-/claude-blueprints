@@ -71,8 +71,10 @@ Label transitions in `handleCompleted`:
 `k3sc cargo-lock <subcommand> [args]` wraps cargo with a file lock so concurrent agents don't clobber shared target dirs.
 
 - Auto-detects `--manifest-path` (inserts before `--` for test/run)
-- `run` and `test` build first under lock, then execute
-- Build args strip everything after `--` (test filters, app args)
+- Cargo `run` and `test` perform their own build under the same lock;
+  do not prepend a separate `cargo build`, which compiles a different
+  library artifact for `test --lib` and rejects positional test filters.
+- Forward Cargo arguments, including `--` test filters and app args, unchanged.
 - Lock file: `$CARGO_TARGET_DIR/.cargo-build.lock`
 
 ## Deploy cycle

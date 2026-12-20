@@ -4,7 +4,12 @@ description: "Strip Windows of junk services, AppX packages, scheduled tasks, st
 ---
 # Windows Debloat
 
-Audit and remove Windows bloat. Run as admin PowerShell via scripts (bash mangles `$_`).
+Audit and remove Windows bloat. **Use `rig` first** (`C:\Users\Abix\bin\rig.exe`, see the `rig` skill) before writing ad-hoc PowerShell:
+
+- Hardening and toggles: `rig sys debloat [status|apply|revert]`, `rig sys brave [status|apply|revert]`, `rig sys wsl [status|off|on]`, `rig sys wlan [status|off|on]`, `rig sys startup`, `rig sys discord [status|disable|restore|watch|register|unregister]`.
+- Security and diagnostics: `rig sec status|updates|logs|firewall|trust|apps`, `rig diag io|crashes|net|sample|hang|chrome`, `rig doctor --all`.
+
+For one-off admin PowerShell investigations not yet in `rig`, run via `.ps1` script files (bash mangles `$_`).
 
 ## Workflow
 

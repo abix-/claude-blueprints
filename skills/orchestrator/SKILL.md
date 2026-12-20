@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: "How to orchestrate several Claude agents for the operator's design: the one session that plans the day with the operator from the onelog notebook, starts a Claude agent per project in a terminal inside onelog, hands out work, checks every report against the project's checks and keeps the day on track; for a game goal under /mygoal, one writer session changes the game while readers only read, and tests through the game's endpoint prove the goal. Use when the operator starts the day, makes this session the orchestrator, sets a /mygoal goal, splits a goal into tests, or when directing another session."
+description: "Orchestrating several Claude sessions: planning the day from onelog, handing out work, checking reports, /mygoal. Use when this session orchestrates or directs another."
 version: "2.0"
 ---
 # Orchestrator
@@ -213,6 +213,16 @@ one, with its honest count.
 
 - `ListAgents` shows the sessions; `SendMessage` to a session's name.
 - Ask for one idle notice with `notify_when_idle`; never poll.
+- Every message re-reads the receiver's whole conversation, so send fewer.
+  The player and the coder talk to each other directly: swaps ("swapping
+  now" / "paused"), failures to fix, fixes to swap in. They message the
+  orchestrator only when a row is done (with its proof), when they are
+  blocked, or when a decision is the operator's (operator 2026-10-23).
+  No progress reports in between.
+- Only the session that acts on the game (the player) watches the game; the
+  orchestrator never watches and never polls.
+- A long orchestrator session costs more each turn: at the end of an evening,
+  write the handoff to the daily page and start the next one fresh.
 - The first line of every message says what it is about.
 - An agent held on a permission prompt in its own window: tell the operator
   in one line which window needs them.

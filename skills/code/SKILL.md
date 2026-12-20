@@ -154,7 +154,17 @@ choices.
 
 ## Testing
 
-- When fixing a bug, reproduce it in a test first. Red, then green.
+- Prioritize integration tests that exercise the real flow and assert the
+  user's intended outcome. Add or run them as needed for the work at hand.
+  Do not substitute a collection of property-existence, wording or tiny
+  implementation-detail tests for evidence that the feature works together.
+- Match verification to the changed behavior and risk. A confirmed runtime
+  error can already establish the bug; a small, clear correction does not
+  require a new failing test before editing. Fix it promptly, then use the
+  smallest relevant existing check.
+- Add regression tests for meaningful behavior, uncertain fixes, or failures
+  likely to recur. Do not build a harness or enumerate speculative edge cases
+  merely to test a trivial edit. Broader suites need a concrete affected path.
 - When adding behavior, test the behavior, not the implementation.
 - Prefer evidence in this order:
   - Measured behavior from recorded runs, timings, and outcomes.
@@ -164,7 +174,7 @@ choices.
 - A positive word search is not behavior coverage. If deleting the
   behavior while keeping the word leaves the test green, rewrite the
   test.
-- Test names describe the asserted property:
+- Test names describe the behavior being verified:
   `TestSortPRReviewCandidatesPrioritizesPerfThenFixThenOldest`. Long
   is fine.
 - Table-driven tests for input/output matrices. Loop variable `tc`
@@ -213,10 +223,10 @@ choices.
 
 ## Verification before claiming done
 
-- Build it.
-- Run the tests.
-- For UI / runtime features, exercise them. A type-check is not
-  proof of correctness.
+- Run the relevant build, syntax, or behavior checks for the actual change.
+  Do not rebuild unaffected components or rerun broad suites by habit.
+- For UI / runtime features, exercise the changed behavior when available.
+  A type-check is not runtime proof; state any remaining live verification.
 - Cite the verification command in the PR / status update.
 
 ## Avoid
