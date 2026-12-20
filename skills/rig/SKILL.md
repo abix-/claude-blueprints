@@ -50,10 +50,16 @@ When a repo has `rig.toml`, drive the full lifecycle through `rig`:
 - `rig perf [project] [--all] [--only a,b] [--exclude c] [--rustperf PATH]`: run `rustperf` (`cargo-dylint`) performance lint sweep across repos
 - `rig fleet check|perf|audit|update|doctor|exec [--all] [--only a,b] [--exclude c] ...`: unified DRY fleet orchestrator (`rig fleet doctor` checks disk, hardening, git, sync, MCP, backups, stale bins and writes `~/.rig/logs/latest-doctor.txt`; scheduled in `onelog` `kb/task-scheduler`: daily `fleet cve`, weekly `fleet update`, weekly `workstation doctor`, writing full reports to `[[fleet-status]]`)
 
-## Multi-Repo Git and Disk Cleanup (`rig-build`)
+## Multi-Repo Git, Self-Hosted Forge (`plombir-git`), CI, and Docs (`rig-build`, `rig-ops`)
 
-- `rig git status [--dirty]`, `rig git stale`, `rig git pull [repo]`, `rig git ship [repo] -m "<msg>" [--no-check] [--all]` (skips `lotj` by safety policy)
-- `rig clean scan`, `rig clean apply [--targets a,b] [--stale-targets-days N] [--temp] [--stale-old]`
+- Multi-repo git: `rig git status [--dirty]`, `rig git stale`, `rig git pull [repo]`, `rig git ship [repo] -m "<msg>" [--no-check] [--all]` (skips `lotj` by safety policy)
+- Self-hosted `plombir-git` (`https://git.internal`, HTTPS-only, token in Windows Credential Manager):
+  - `rig git auth set|status`, `rig git repo list <owner>` (`/api/v1/repos/{owner}`), `rig git api <METHOD> <PATH> [--body JSON]`, `rig git runner register|run <owner/repo>`
+- Automated DRY docs & cross-linked Wikis:
+  - `rig doc gen [--check]`: generates per-crate `README.md` (including `## Scope & Authority` tables from `//! # Scope & Authority` `- Owns:` / `- Out of scope:` doc comments and clickable module source links) and splices `<!-- crates:start -->` and `<!-- wiki:start -->` blocks in root `README.md`.
+  - `rig doc wiki [--push <owner/repo>]`: generates cross-linked Markdown Wiki pages (`Home`, `Architecture`, `API-Reference`, `CLI-Reference`, `Configuration`, `Changelog`) with `plombir-git` `/blob/`, `?path=`, and `/wiki/` links, GUI-safe 5s `--help` timeout, and skips `#[cfg(test)]` / `tests/` routes.
+  - `rig ci run --mode pr|main|release [--push-wiki] [--publish-release] [--keep-builds N] [--repo <owner/repo>]`: runs fmt, clippy (`-D warnings`), secret scan, `pane` Visibility Law check, `rig doc gen --check`, `cargo audit`, tests, Wiki push, release build + `SHA256SUMS.txt`, and rolling `build-*` Release publish with configurable retention (default `keep_builds = 7`, never pruning pinned `v*` tags). `rig ci init` generates a minimal `.gitea/workflows/ci.yml`.
+- Disk cleanup: `rig clean scan`, `rig clean apply [--targets a,b] [--stale-targets-days N] [--temp] [--stale-old]`
 
 ## Live Triage, Diagnostics, Security, Hardening (`rig-ops`)
 
@@ -70,7 +76,7 @@ When a repo has `rig.toml`, drive the full lifecycle through `rig`:
 
 ## Backups, Config Sync, AI, and Text (`rig-ops`, `rig-ai`)
 
-- Backups: `rig backup status`, `rig backup run [all|notebook|lotj]`, `rig backup verify [all|notebook|lotj]`
+- Backups: `rig backup status`, `rig backup run [all|notebook|lotj|git|keys]`, `rig backup verify [all|notebook|lotj|git|keys]`, `rig backup worm-auth` (masked prompt storing scoped non-root AbixIO key under `rig-abixio-backup`), `rig backup worm-check` (live HTTPS upload + COMPLIANCE lock + 403 delete-deny probe). `git` backups explicitly exclude `re-graveyard.git` and any `*-graveyard.git` repos.
 - Config sync (`claude-blueprints` <-> `~/.claude` & `~/.agents`/`~/.codex`):
   - `rig sync check|apply|diff|resolve [--runtime all|claude|codex] [--include instructions,skills,hooks,settings]`
   - `rig sync mcp` (audits configured MCP servers across Claude, Codex, and Antigravity)

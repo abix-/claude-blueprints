@@ -39,6 +39,7 @@ choices.
 
 ## Authority and lifecycle
 
+- **Document crate & repo boundaries explicitly:** Every repository `README.md` and every Rust crate entrypoint (`//! # Scope & Authority` with `- Owns:` / `- Out of scope:`, auto-rendered by `rig doc gen`) must state what it owns and what is out of scope. Before adding a capability outside a crate's documented scope, explicitly decide whether to widen its scope or create a new crate.
 - One fact has one authority. Applying work, checking progress,
   deciding completion, rendering status, and reviewing logs must read
   the same record or completion condition.

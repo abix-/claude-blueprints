@@ -1,6 +1,6 @@
 ---
 name: "pane"
-description: "Shared private Rust multi-crate backbone at C:/code/pane (abix-/pane): 14 crates covering Iced GUI, filesystem, Win32, SQLite, loopback HTTP/MCP/ops, logging, secrets, TLS, RPG, generic brain/planning primitives, and private game simulation. Authoritative on the pane-First + Zero-Domain-Nouns Rule and the Public/Private Visibility Law between public abix-/modforge and private abix-/pane. Read before writing shared Rust infra, GUI code, or game systems."
+description: "Shared private Rust multi-crate backbone at C:/code/pane (abix-/pane): 15 crates covering Iced GUI, filesystem, Win32, SQLite, loopback HTTP/MCP/ops, logging, secrets, TLS, RPG, generic brain/planning primitives, workflow DAG cluster engine, and private game simulation. Authoritative on the pane-First + Zero-Domain-Nouns Rule and the Public/Private Visibility Law between public abix-/modforge and private abix-/pane. Read before writing shared Rust infra, GUI code, workflow orchestration, or game systems."
 ---
 # pane (Private Rust Backbone)
 
@@ -35,7 +35,9 @@ A **PUBLIC** repo can **NEVER** depend on a **PRIVATE** repo. Dependency arrows 
 
 ## Authoritative Crate Catalog (DRY)
 
-Do not duplicate the crate table here. Read `C:\code\pane\README.md` for the live workspace crate table and `C:\code\pane\<crate>\README.md` for per-crate module/API maps. Both are auto-generated in ~30 ms from `Cargo.toml` and `//!` doc comments by `rig doc gen` (verified by `rig doc gen --check`).
+Do not duplicate the crate table here. Read `C:\code\pane\README.md` for the live workspace crate table and `C:\code\pane\<crate>\README.md` for per-crate `Scope & Authority` (`Owns` / `Out of Scope`), module, and API maps. Both are auto-generated in ~30 ms from `Cargo.toml` and `//!` doc comments by `rig doc gen` (verified by `rig doc gen --check`).
+
+- **`pane-workflow` + `pane-gui::workflow_view`:** First-class YAML `TemplateDef`, `WorkflowDef` (including nested `uses: workflow/<id>` sub-workflows with cycle guard), and `ScheduleDef` DAG engine with cross-node `ClusterStepExecutor` (`POST /workflow/exec-step`), durable SQLite `RunStore`, and edge-to-edge `Workflows | Templates | Schedules` workbench with non-overlapping orthogonal hover-highlighted DAG routing and Run History. Use AWX-aligned **Templates** terminology (never `Tasks`, which collides with `onelog` todo tasks).
 
 ## Invariants
 

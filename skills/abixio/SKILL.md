@@ -15,12 +15,24 @@ on Windows against MinIO and RustFS.
 
 ## Repos + where things live
 
-Two public GitHub repos, one workspace:
+Two **private** repos (`git.internal` + private GitHub):
 
-| Repo                 | Crate            | Role                                                  |
-| -------------------- | ---------------- | ----------------------------------------------------- |
-| [`abix-/abixio`](https://github.com/abix-/abixio)       | `abixio`         | Server binary + library. Storage, S3 protocol, raft, EC, WAL, caches, healing, lifecycle. |
-| [`abix-/abixio-ui`](https://github.com/abix-/abixio-ui)    | `abixio-ui`      | CLI + benchmark harness. Depends on `abixio` as a path dep. |
+| Repo | Crate | Role |
+| --- | --- | --- |
+| `abix/abixio` (`https://git.internal/abix/abixio`) | `abixio` | Server binary + library. Storage, S3 protocol, raft, EC, WAL, caches, healing, lifecycle, Object Lock WORM, Bucket Policies, scoped keys (`ABIXIO_EXTRA_KEYS`), and Admin API. |
+| `abix/abixio-ui` (`https://git.internal/abix/abixio-ui`) | `abixio-ui` | Native Iced 0.14 desktop S3 browser, admin console, and benchmark harness. Consumes `../pane` and `../abixio`. |
+
+### Scope & Authority Split
+
+- **`abixio` (server):** Single source of truth for S3 storage, scoped keys/IAM, Bucket Policies, Object Lock WORM, and Admin API.
+- **`abixio-ui` (admin console):** Visual management UI calling `abixio` APIs (disks, healing, shards, scoped keys, WORM, policies) + benchmark harness.
+- **`rig` (operator CLI):** Consumes scoped non-root keys from Windows Credential Manager (`rig backup worm-auth`, `rig backup run`, `rig backup worm-check`); does not own AbixIO IAM internals.
+
+### Synology Deployment & Windows Cross-Compile
+
+- Runs on `synbox` (`192.168.88.45`) hardened loopback-only (`127.0.0.1:10000:10000`, `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, `mem_limit: 2g`, `--write-tier file --write-cache 0 --read-cache 32`, `--tls-cert /tls/server.crt --tls-key /tls/server.key`) behind DSM port-443 HTTPS + HSTS at `https://s3.internal`.
+- Cross-compile Linux/amd64 on Windows (zero NAS Rust compile): `cargo zigbuild --release --no-default-features --target x86_64-unknown-linux-musl --bin abixio` (`--no-default-features` bypasses upstream `reed-solomon-erasure` 6.0 `build.rs` host-MSVC bug). Stage to `\\synbox.internal\box\releases\abixio-linux-amd64` + `SHA256SUMS.txt` and deploy in ~2s via `homelab/synbox/abixio-deploy.sh`.
+- Bootstrap non-root backup key (`ABIXIO_EXTRA_KEYS`) + WORM `COMPLIANCE` (30d) `backups` bucket + least-privilege Bucket Policy via `homelab/synbox/abixio-bootstrap-worm.sh`.
 
 ### Documentation index (in [`abix-/abixio`](https://github.com/abix-/abixio) repo)
 

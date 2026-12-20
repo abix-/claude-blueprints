@@ -128,7 +128,7 @@ horsey-mod/
     genes-extended.xml      # Ext genes authoring file
     pop-extended.xml        # Population/spawn weights extension (D2.5/D2.6/D2.7 plumbing in progress)
   research/
-    decompiled/             # Ghidra dump (older binary; verify offsets against live game)
+    decompiled/             # Stub README + .gitignore guard; full 10k+ Ghidra C dump moved to private non-backed-up https://git.internal/abix/re-graveyard (horsey-mod/decompiled/)
     prior-art/HorseyLiveTweaks/
   tests/                    # 82+ integration tests via modforge::testkit + HTTP client
   docs/
