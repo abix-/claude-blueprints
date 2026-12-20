@@ -1,25 +1,23 @@
 ---
 name: "deps"
-description: "Check Rust dependencies for updates and apply them"
+description: "Check Rust dependencies for updates and apply them across one or all owned repos via rig"
 ---
-Check all Endless Rust dependencies for available updates:
+Use `rig` as the single DRY entry point for Rust dependency audits and updates across all owned repos:
 
-1. Run cargo-outdated on direct dependencies only:
-```bash
-cargo outdated --root-deps-only --manifest-path /c/code/endless/rust/Cargo.toml 2>&1
-```
+1. **Audit CVEs & outdated deps:**
+   - Fleet-wide: `rig deps check` (or `rig audit` for CVE + git hygiene + Rust toolchain + `winget` Core/Security; `--offline` skips network fetches).
+   - Single repo: `rig deps check <project>` or `rig audit <project> [--system]`.
 
-2. Present results as a table with columns: Crate, Current, Compatible, Latest, Action Needed.
+2. **Automated weekly updates (compat + zero-breakage majors + system CLI):**
+   - Fleet-wide weekly policy: `rig deps update --system --breaking --cooldown 7 --check --commit --push` (runs `rustup update stable` + safe headless CLI `winget` upgrades; holds non-CVE crates published within the last 7 days with **0-day bypass** for active RustSec advisories; auto-rolls all zero-breakage major versions via per-crate fallback and prints any API-breaking crates under `Needs manual migration:`; selectively commits only clean `Cargo.lock` / `Cargo.toml` changes so dirty WIP is never touched).
+   - Single repo: `rig deps update <project> --breaking --check --commit --push` (add `--pkg <crate>` to target specific packages).
+   - Full check + install: add `--full-check --install`.
 
-3. Categorize updates:
-   - **Safe** (patch/minor within semver): can be pulled with `cargo update`
-   - **Breaking** (major version bump): needs Cargo.toml edit and possible code changes
-   - **Blocked**: dependency pinned by another dep (e.g., wgpu pinned by bevy)
+3. **Automated schedule (`onelog` `kb/task-scheduler`):**
+   - **Daily (`every 1d | fleet cve`):** `rig deps update --cve-only --check --commit --push && rig audit --baseline` (0-day CVE auto-patch + baseline-aware audit).
+   - **Weekly (`every 7d | fleet update`):** `rig deps update --system --breaking --cooldown 7 --check --install --commit --push` (routine compat + zero-breakage majors + `rustup` + headless CLI `winget` + rebuild non-locked `~/bin` binaries).
+   - **Weekly (`every 7 days | workstation doctor`):** `rig fleet doctor` (disk, hardening, sync, MCP, backups, stale binaries).
+   - Full reports are written to `[[fleet-status]]` in `onelog` and `~/.rig/logs/latest-*.txt`.
 
-4. For breaking updates, check the crate's changelog or release notes on crates.io/GitHub to summarize what changed.
-
-5. Ask the user which updates to apply before making changes.
-
-6. For safe updates: run `cargo update -p <crate>` one at a time.
-7. For breaking updates: edit Cargo.toml version, run `k3sc cargo-lock check --manifest-path /c/code/endless/rust/Cargo.toml`, fix any compile errors.
-8. After all updates: run `k3sc cargo-lock build --release --manifest-path /c/code/endless/rust/Cargo.toml` to verify everything compiles.
+4. **API-breaking major migrations:**
+   - Review the `Needs manual migration:` list from `rig deps update --breaking`, apply clean API fixes, and verify with `rig -p <project> check` (or `cargo check --all-targets`) before committing.

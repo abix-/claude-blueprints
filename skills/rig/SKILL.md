@@ -42,6 +42,14 @@ When a repo has `rig.toml`, drive the full lifecycle through `rig`:
 | `rig status` | Installed, stale, and running status for every `rig.toml` repo |
 | `rig doctor [--all]` | Toolchain, `PATH`, manifests; `--all` adds disk, hardening, git, sync, MCP, and backups |
 
+## Fleet Audit, Deps, Perf, and Orchestration (`rig-ops`)
+
+- `rig audit [project] [--all] [--perf] [--offline] [--system|--no-system] [--baseline|--save-baseline]`: RustSec CVE audit (`cargo-audit`) + git hygiene + stale `~/bin` binaries + Rust toolchain (`rustup check`) and `winget` Core/Security checks; writes full report to `~/.rig/logs/latest-audit.txt`; `--baseline` alerts only on NEW CVEs, outdated `rustc`, or stale installed binaries
+- `rig deps check [project] [--all] [--offline]`: CVEs + outdated direct dependencies per repo
+- `rig deps update [project] [--all] [--system] [--breaking] [--cve-only] [--cooldown N] [--check] [--full-check] [--install] [--commit] [--push] [--no-rollback] [--offline] [--pkg NAME]`: update dependencies with optional `--cve-only` (fast daily 0-day CVE patch), `--system` (`rustup update stable` + safe headless CLI `winget` upgrades), smart per-crate `--breaking` fallback (auto-rolls zero-breakage majors and lists API-breaking crates under `Needs manual migration:`), and writes `~/.rig/logs/latest-deps-update.txt`
+- `rig perf [project] [--all] [--only a,b] [--exclude c] [--rustperf PATH]`: run `rustperf` (`cargo-dylint`) performance lint sweep across repos
+- `rig fleet check|perf|audit|update|doctor|exec [--all] [--only a,b] [--exclude c] ...`: unified DRY fleet orchestrator (`rig fleet doctor` checks disk, hardening, git, sync, MCP, backups, stale bins and writes `~/.rig/logs/latest-doctor.txt`; scheduled in `onelog` `kb/task-scheduler`: daily `fleet cve`, weekly `fleet update`, weekly `workstation doctor`, writing full reports to `[[fleet-status]]`)
+
 ## Multi-Repo Git and Disk Cleanup (`rig-build`)
 
 - `rig git status [--dirty]`, `rig git stale`, `rig git pull [repo]`, `rig git ship [repo] -m "<msg>" [--no-check] [--all]` (skips `lotj` by safety policy)
