@@ -380,5 +380,5 @@ Open blockers for "add content and see it in game" (see todo):
 
 ## Build and Reverse Engineering (`rig`)
 
-- Build, install, and swap via `rig -p modforge build|install|swap horsey` (uses `rig.toml`).
+- Build and launch/inject under the cargo lock via `rig -p modforge lock -- cargo run -p horsey-mod --bin horsey-play --release` (or `rig -p modforge lock -- cargo build -p horsey-mod --release` for `horsey.dll` and `horsey-inject`).
 - Binary and Ghidra decompilation pipelines use `rig re`: `rig re info <exe> [--imports] [--exports] [--strings]`, `rig re decompile <exe> --out <dir>`, `rig re split|search|classify|structs <all_functions.c>`, and `rig re diff <save_a> <save_b>`.
