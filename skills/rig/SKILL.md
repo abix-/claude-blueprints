@@ -1,7 +1,7 @@
 ---
 name: "rig"
 description: "Personal operator CLI (C:\\Users\\Abix\\bin\\rig.exe, repo abix-/rig). Single entry point for builds, checks, installs, swaps, restarts, releases, multi-repo git, CI, disk cleanup, process triage, Windows diagnostics/security/hardening, encrypted backups, config sync, AI usage/search/debate, text dehyphen, 3D/Blender/photo-to-3D, MP4/media forensics, and Ghidra/binary reverse engineering. Read before any build, test run, push, diagnostics, backups, or domain helper scripts: every agent builds through rig and lets CI check."
-version: "1.2"
+version: "1.3"
 ---
 # rig Operator CLI
 
@@ -20,8 +20,12 @@ for all things".
   build, test, lint or format locally, through rig or otherwise, and never ask the
   operator whether to: write the code, commit your own paths, push, and read the CI
   result. Operator: "we dont use rig locally right?? CI should do all the things".
-- **Never bare `cargo`.** The one local build left is installing a binary until
-  installs come from CI releases (`rig install`); it goes through rig.
+- **Installs come from CI.** `rig install` / `swap` / `restart` / `run` / `dist` take
+  the binary CI built for the checked-out commit: they download that commit's release
+  from the git server (files named with the commit, e.g. `rig-4317e29.exe`), check
+  each sha256, and install it. No release for the commit means its CI run is not green
+  yet: push, wait for it, read its log. `--local` compiles instead; use it only when
+  the operator asks. Never bare `cargo`.
 - **Read the CI result, don't assume it.** `rig git api GET /api/v1/repos/<owner>/<repo>/pipelines`
   lists runs; `.../pipelines/<id>/jobs/<id>/log` is the job log. A failed stage prints
   its whole error under the stage table. Work is not done until its CI run is green,
@@ -34,6 +38,9 @@ for all things".
   the front.
 - **Lockfiles:** never hand-edit `Cargo.lock`, and don't wait on a `cargo update`
   that is blocked; commit `Cargo.toml` and let CI resolve.
+- **Builds are fast.** No `lto`, `codegen-units = 1` or `strip` in `[profile.release]`:
+  they put each crate on one core. CI's `build-speed` stage fails them (rig's release
+  build went from 156.9 s to 68.4 s without them).
 - **Versions:** no exact `=x.y.z` pins unless a build needs one; shared crates take
   their versions from the shared crate.
 - **Cross-repo deps are git dependencies**, so each repo builds on its own in CI.
@@ -64,9 +71,9 @@ When a repo has `rig.toml`, drive the full lifecycle through `rig`:
 | --- | --- |
 | `rig build [target]` | Build under `.cargo-build.lock` + Win32 Job Object stall watchdog; logs to `logs/rig-build.log` |
 | `rig check [target]` | Run declared verification gates (`clippy -D warnings`, tests, `android-ndk`, `dylint`, `wasm32`) |
-| `rig install [target]` | Build (unless `--no-build`), enforce lock policy (`stop`, `refuse`, `self-swap`, `--hot`), copy sidecars/PDBs, update Start Menu `.lnk` and `mods.txt` |
+| `rig install [target]` | Download CI's release binary for the checked-out commit (`--local` compiles, `--no-build` uses what is in `target/`), enforce lock policy (`stop`, `refuse`, `self-swap`, `--hot`), copy sidecars/PDBs, update Start Menu `.lnk` and `mods.txt` |
 | `rig run [target] [-- args]` | Install, launch detached, and wait for `health_url` if declared |
-| `rig restart [target] [-- args]` | Build, verify marker, gracefully close host/app, cold-install, launch (exe or Steam), wait for `health_url` |
+| `rig restart [target] [-- args]` | Get CI's binary (as install), verify marker, gracefully close host/app, cold-install, launch (exe or Steam), wait for `health_url` |
 | `rig swap [target]` | Live hot-swap without stopping the host (`.gen<N+1>.dll`, `main-new.dll`, or atomic `self-swap`) |
 | `rig stop [target]` | Gracefully stop target or host game process(es) |
 | `rig test [target] [filter...]` | Run `live_test` (e.g. `nextest`) without stopping a running target |
