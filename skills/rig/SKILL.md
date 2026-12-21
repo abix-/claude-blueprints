@@ -1,7 +1,7 @@
 ---
 name: "rig"
 description: "Personal operator CLI (C:\\Users\\Abix\\bin\\rig.exe, repo abix-/rig). Single entry point for builds, checks, installs, swaps, restarts, releases, multi-repo git, CI, disk cleanup, process triage, Windows diagnostics/security/hardening, encrypted backups, config sync, AI usage/search/debate, text dehyphen, 3D/Blender/photo-to-3D, MP4/media forensics, and Ghidra/binary reverse engineering. Read before any build, test run, push, diagnostics, backups, or domain helper scripts: every agent builds through rig and lets CI check."
-version: "1.1"
+version: "1.2"
 ---
 # rig Operator CLI
 
@@ -15,13 +15,13 @@ Every agent, the orchestrator and every coder, works through rig and lets CI
 check. Operator: "CI should handle it all", "coder needs to respect rig and CI
 for all things".
 
-- **Never bare `cargo`.** Use `rig build` / `rig check` / `rig test` where the repo
-  has `rig.toml`, else `rig lock -- cargo ...`.
-- **CI is the build check.** Every repo's `.gitea/workflows/ci.yml` runs `rig ci run`
-  on the self-hosted git server. Push the code and read the CI result; do not run a
-  full local build or test sweep as a gate before pushing, and never ask the
-  operator whether to. Local runs are for a fast loop on what you are changing
-  (one crate's tests, one clippy).
+- **CI does all the builds.** Every repo's `.gitea/workflows/ci.yml` runs `rig ci run`
+  on the self-hosted git server: fmt, clippy, tests, audit, release build. Do not
+  build, test, lint or format locally, through rig or otherwise, and never ask the
+  operator whether to: write the code, commit your own paths, push, and read the CI
+  result. Operator: "we dont use rig locally right?? CI should do all the things".
+- **Never bare `cargo`.** The one local build left is installing a binary until
+  installs come from CI releases (`rig install`); it goes through rig.
 - **Read the CI result, don't assume it.** `rig git api GET /api/v1/repos/<owner>/<repo>/pipelines`
   lists runs; `.../pipelines/<id>/jobs/<id>/log` is the job log. A failed stage prints
   its whole error under the stage table. Work is not done until its CI run is green,
