@@ -1,7 +1,7 @@
 ---
 name: orchestrator
 description: "Orchestrating several Claude sessions: planning the day from onelog, handing out work, checking reports, /mygoal. Use when this session orchestrates or directs another."
-version: "2.0"
+version: "2.1"
 ---
 # Orchestrator
 
@@ -77,6 +77,9 @@ it.
      says: a finished row comes off with todo_finish and goes in the
      changelog the same day";
    - "Commit and push only your own paths, pulling first";
+   - "Build and test only through rig, and let CI check every push: follow
+     the rig skill's 'Builds and CI' rules. A row is done when its CI run is
+     green, or its red stage is named with the error";
    - "Report each finished row with its proof, then take the next one."
 4. Ask for one idle notice with `notify_when_idle`; never poll.
 

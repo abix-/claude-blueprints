@@ -1,12 +1,48 @@
 ---
 name: "rig"
-description: "Personal operator CLI (C:\\Users\\Abix\\bin\\rig.exe, repo abix-/rig). Single entry point for builds, checks, installs, swaps, restarts, releases, multi-repo git, disk cleanup, process triage, Windows diagnostics/security/hardening, encrypted backups, config sync, AI usage/search/debate, text dehyphen, 3D/Blender/photo-to-3D, MP4/media forensics, and Ghidra/binary reverse engineering. Read before running build scripts, diagnostics, backups, or domain helper scripts."
+description: "Personal operator CLI (C:\\Users\\Abix\\bin\\rig.exe, repo abix-/rig). Single entry point for builds, checks, installs, swaps, restarts, releases, multi-repo git, CI, disk cleanup, process triage, Windows diagnostics/security/hardening, encrypted backups, config sync, AI usage/search/debate, text dehyphen, 3D/Blender/photo-to-3D, MP4/media forensics, and Ghidra/binary reverse engineering. Read before any build, test run, push, diagnostics, backups, or domain helper scripts: every agent builds through rig and lets CI check."
+version: "1.1"
 ---
 # rig Operator CLI
 
 `rig` (`C:\Users\Abix\bin\rig.exe`, repo `C:\code\rig`, `abix-/rig`) is the single personal operator CLI across all repos and workstation workflows. Use `rig` instead of ad-hoc PowerShell/Python wrappers or bare `cargo`.
 
 Workspace layout (8 crates): `rig-core`, `rig-build`, `rig-ops`, `rig-ai`, `rig-3d`, `rig-media`, `rig-re`, and `rig`.
+
+## Builds and CI: rules for every agent
+
+Every agent, the orchestrator and every coder, works through rig and lets CI
+check. Operator: "CI should handle it all", "coder needs to respect rig and CI
+for all things".
+
+- **Never bare `cargo`.** Use `rig build` / `rig check` / `rig test` where the repo
+  has `rig.toml`, else `rig lock -- cargo ...`.
+- **CI is the build check.** Every repo's `.gitea/workflows/ci.yml` runs `rig ci run`
+  on the self-hosted git server. Push the code and read the CI result; do not run a
+  full local build or test sweep as a gate before pushing, and never ask the
+  operator whether to. Local runs are for a fast loop on what you are changing
+  (one crate's tests, one clippy).
+- **Read the CI result, don't assume it.** `rig git api GET /api/v1/repos/<owner>/<repo>/pipelines`
+  lists runs; `.../pipelines/<id>/jobs/<id>/log` is the job log. A failed stage prints
+  its whole error under the stage table. Work is not done until its CI run is green,
+  or its red stage is named with the error.
+- **When CI is red for a reason that is not yours, say so and report it**, don't
+  work around it locally. If CI hides an error, CI gets fixed (in `rig ci`), not
+  bypassed.
+- **One build at a time.** Every CI job waits for the PC's one build turn before its
+  Cargo stages. `rig ci queue` shows the line; `rig ci bump <repo>` moves a build to
+  the front.
+- **Lockfiles:** never hand-edit `Cargo.lock`, and don't wait on a `cargo update`
+  that is blocked; commit `Cargo.toml` and let CI resolve.
+- **Versions:** no exact `=x.y.z` pins unless a build needs one; shared crates take
+  their versions from the shared crate.
+- **Cross-repo deps are git dependencies**, so each repo builds on its own in CI.
+  Locally a `[patch."<git url>"]` in the code folder's `.cargo/config.toml` points
+  them at the working trees.
+- **Keep a commit to its row.** No whole-crate reformat or unrelated lint sweep
+  inside a feature commit; do that as its own commit.
+- A C crate (`cc`, `*-sys`) failing to link with `LNK1106 invalid file or disk full`
+  locally means a truncated cached object: `rig lock -- cargo clean -p <crate>`.
 
 ## Global Flags and Exit Codes
 
@@ -58,7 +94,7 @@ When a repo has `rig.toml`, drive the full lifecycle through `rig`:
 - Automated DRY docs & cross-linked Wikis:
   - `rig doc gen [--check]`: generates per-crate `README.md` (including `## Scope & Authority` tables from `//! # Scope & Authority` `- Owns:` / `- Out of scope:` doc comments and clickable module source links) and splices `<!-- crates:start -->` and `<!-- wiki:start -->` blocks in root `README.md`.
   - `rig doc wiki [--push <owner/repo>]`: generates cross-linked Markdown Wiki pages (`Home`, `Architecture`, `API-Reference`, `CLI-Reference`, `Configuration`, `Changelog`) with `plombir-git` `/blob/`, `?path=`, and `/wiki/` links, GUI-safe 5s `--help` timeout, and skips `#[cfg(test)]` / `tests/` routes.
-  - `rig ci run --mode pr|main|release [--push-wiki] [--publish-release] [--keep-builds N] [--repo <owner/repo>]`: runs fmt, clippy (`-D warnings`), secret scan, `pane` Visibility Law check, `rig doc gen --check`, `cargo audit`, tests, Wiki push, release build + `SHA256SUMS.txt`, and rolling `build-*` Release publish with configurable retention (default `keep_builds = 7`, never pruning pinned `v*` tags). `rig ci init` generates a minimal `.gitea/workflows/ci.yml`.
+  - `rig ci run --mode pr|main|release [--push-wiki] [--publish-release] [--keep-builds N] [--repo <owner/repo>]`: runs fmt, clippy (`-D warnings`), secret scan, `pane` Visibility Law check, `rig doc gen --check`, `cargo audit`, tests, Wiki push, release build + `SHA256SUMS.txt`, and rolling `build-*` Release publish with configurable retention (default `keep_builds = 7`, never pruning pinned `v*` tags). `rig ci init` generates a minimal `.gitea/workflows/ci.yml`. `rig ci queue` lists the builds waiting for the build turn; `rig ci bump <repo>` moves one to the front.
 - Disk cleanup: `rig clean scan`, `rig clean apply [--targets a,b] [--stale-targets-days N] [--temp] [--stale-old]`
 
 ## Live Triage, Diagnostics, Security, Hardening (`rig-ops`)

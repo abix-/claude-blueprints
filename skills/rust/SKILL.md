@@ -299,6 +299,10 @@ where a few percent of speed or size matters more than build time.
 Measure what they buy at runtime first; never on the build that is
 rebuilt all day.
 
+**Every build goes through rig, and CI checks every push**: follow the
+`rig` skill's "Builds and CI" rules (never bare `cargo`, no local
+pre-push gate, a change is done when its CI run is green).
+
 **How to do each.** There is one `[profile.release]` in Cargo.toml,
 the fast one above. The slow build for handing out is the same
 profile with the three settings switched on for one command through
