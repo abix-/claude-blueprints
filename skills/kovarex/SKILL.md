@@ -12,7 +12,7 @@ Judge every line against that bar. If it will rot, break, or need revisiting, it
 
 ## Steps
 
-1. **Read project docs**: Read `docs/roadmap.md`, `docs/completed.md`, `docs/README.md`, `CHANGELOG.md`, `README.md`, and any architecture docs under `docs/`.
+1. **Read project docs**: Read `docs/roadmap.md`, `docs/completed.md`, `docs/README.md`, `README.md`, any architecture docs under `docs/`, and the project's page and todo in onelog.
 
 2. **Read the code, not just the summaries.** Pick the load-bearing modules (core logic, hot paths, public APIs, anything touching data durability or concurrency) and actually read them. Summaries lie. Code doesn't.
 
@@ -58,7 +58,7 @@ Judge every line against that bar. If it will rot, break, or need revisiting, it
 - Be brutally honest. Kovarex doesn't do compliment sandwiches.
 - Every claim cites file:line. No hand-waving. No "I think X might be...". Read it and prove it.
 - If something in the roadmap is checked off but the code doesn't match, call it out with evidence.
-- If the changelog shows a fix for something still listed as a bug, call it out.
+- If a finished todo row shows a fix for something still listed as a bug, call it out.
 - Don't hold back on architectural opinions, but back them with the 10/10 bar. *will this still work in 10 years under daily use by 100 people with zero code changes?*
 - Favor deleting code over adding code. The most durable line is the one that isn't there.
 - Prefer boring, proven, widely-used solutions over clever novel ones. Clever ages badly.

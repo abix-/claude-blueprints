@@ -121,7 +121,7 @@ Prior audit: <link or "first run">.
 - Bypass grep: `rg 'send.*"kill ' src/` -> 3 hits.
 - Confirmed bypasses: `src/modules/approach.rs:142` reads enemy name from GMCP directly.
 - Enforcement: doc rule only; no test.
-- Justification: one known bypass, planned fix in todo.md.
+- Justification: one known bypass, planned fix in the onelog todo.
 - Next: move approach kill through `combat::engage`.
 
 ...repeated per system.

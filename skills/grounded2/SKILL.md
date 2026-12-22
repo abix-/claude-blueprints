@@ -320,7 +320,7 @@ expectations.
 
 - **Status-effect-backed skill rewrite.** Migrate Impact Damage
   Resistance and Lifesteal first; rest of catalog follows. See
-  `docs/todo.md` "RPG: Status-effect-backed skill rewrite".
+  the `grounded2-mod` todo in onelog.
 - **Live-instance writes** for remaining combat skills (movement
   already does this).
 - **pkg(0) instigator bug**: some legitimate player kills

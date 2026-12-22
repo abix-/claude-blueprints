@@ -24,7 +24,7 @@ If dirty or unpushed, stop and tell the user.
 cd /c/code/endless && git tag -l 'v*' | sort -V | tail -1
 ```
 
-4. **Build release notes**: Read the `endless` project page in onelog with `read_page` and take the checked todo rows whose `done_at` is after the last release tag's date. For work finished before 2026-12-21, also read the CHANGELOG.md entries since that tag. Write notes that make a player want to download the update.
+4. **Build release notes**: Read the `endless` project page in onelog with `read_page` and take the checked todo rows whose `done_at` is after the last release tag's date. Write notes that make a player want to download the update.
 
    **Voice**: Write for the player, not the developer. Every bullet should answer "what can I do now?" or "what's better now?". Never "what did we refactor."
 

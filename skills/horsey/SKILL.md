@@ -10,7 +10,7 @@ Repo: [`abix-/modforge`](https://github.com/abix-/modforge) under `horsey-mod`. 
 
 Authoritative docs (READ FIRST when investigating):
 - `horsey-mod/docs/HORSE-PLACES.md`. Every memory location that holds horse data, with decomp line citations.
-- `horsey-mod/docs/todo.md`. Live working state, recent findings, current P0s.
+- The `horsey-mod` page in onelog. Current state, open work, finished work with dates.
 - `horsey-mod/docs/ADDRESS-RESOLUTION.md`. R1-R5 plan + migration table + R3/R4 validation primitives.
 - `horsey-mod/docs/SAVE-FORMAT.md`. Save pipeline + sidecar format.
 - `horsey-mod/docs/HOOKING-STRATEGY.md` sections 8/9. D1/D3/D5 detour implementation status + full implementation log.
@@ -18,7 +18,6 @@ Authoritative docs (READ FIRST when investigating):
 - `horsey-mod/docs/input-surface.md`. L3 InputSurface design (decomp pass, surfaces, plan).
 - `horsey-mod/docs/world-map-detection.md`. Two-layer world-map context (gamestate `active_scene_id` for "in map vs in location"; pHash sliding window over auto-collected icon library for "which location at cursor"). Tests-first plan.
 - `modforge/docs/screen-axis.md`. Cross-game design for the third I/O axis: capture (L1 windows-capture / L2 hudhook present-hook readback / L3 per-game surface) + recognition (groundtruth annotation + vision/OCR/template-match) + Set-of-Mark output. Parallel to the input axis.
-- `horsey-mod/docs/CHANGELOG.md`. Session log; commit-by-commit history.
 - `horsey-mod/docs/PRIOR-ART-HorseyLiveTweaks.md`. HLT cross-validation.
 
 ## Project rule: ONE mod per game

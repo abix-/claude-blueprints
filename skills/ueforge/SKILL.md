@@ -190,7 +190,7 @@ classification + `before` / `after` dispatch. Game crate impls
 
 If a need is wholly framework-shaped but not in one of these
 five, file it under "Open: more ueforge extraction candidates"
-in `docs/todo.md` rather than re-inventing in a game crate.
+in the `modforge` todo in onelog rather than re-inventing in a game crate.
 
 ## UE4SS CPPMod loading
 
@@ -227,7 +227,7 @@ DllMain forwarder.
 `ModDef` is **not** `#[non_exhaustive]`. Every consumer
 constructs it as a struct literal. Adding a field IS a
 breaking change for all consumers but the monorepo updates
-atomically: document new fields in `changelog.md`.
+atomically: document new fields in their doc comments.
 
 ### `extern "C"` ImGui bridge
 
@@ -827,4 +827,4 @@ Rules:
   unverified work "untested" in docs and stop.
 - Work is recorded in onelog, by the onelog skill.
 - When promoting a pattern: change ueforge first, then migrate
-  game crates. Document the lift in `docs/changelog.md`.
+  game crates. Record the lift as a finished row in the `modforge` todo.

@@ -57,7 +57,6 @@ sub-tree `hush/`.
 | `hush/docs/{amazon,reddit,github}.md` | Per-site case studies (rule rationale, observed evidence) |
 | `hush/docs/reddit-undisclosed-shilling*.md` | Research + implementation plan for shill detection |
 | `hush/docs/comparison.md`             | Hush vs uBlock vs Brave vs Privacy Badger             |
-| `hush/CHANGELOG.md`                   | Per-version log                                       |
 
 ## The rule model (mandatory shared vocabulary)
 
@@ -227,7 +226,7 @@ wasm-pack build --target web --release
 `chromium-extensions/` also houses:
 - **zoom-extension**. YouTube fullscreen + scroll-to-preview
   blocker. CSS-injected at `document_start`. Notes in its own
-  `README.md` + `CHANGELOG.md`.
+  `README.md`.
 - **filter-anything-everywhere**. MIT fork; less-actively
   maintained, see its README.
 

@@ -102,7 +102,7 @@ Page types and their extra fields:
 | project | fork | true, false (GitHub repos only) |
 | project | visibility | public, private (GitHub repos only) |
 | project | language | GitHub primary language (GitHub repos only) |
-| project | folder | the project's folder on disk (repo root, or a mod's folder inside modforge); its `docs/changelog.md` shows on the page |
+| project | folder | the project's folder on disk (repo root, or a mod's folder inside modforge) |
 | project | rank | whole number from 1, the projects to work on first; optional |
 | project | todo | the project's todo rows (`priority`, `system`, `todo`, `done_when`, and `done` with `done_at` once checked); kept with the todo tools, see Project page |
 | project | binaries | the programs the project builds and runs (name, exe, args, folder, build, start_on_login), for the app's task manager; see `docs/schema.md` |
@@ -413,18 +413,17 @@ The todo needs no commit: onelog saves it.
 ## Changelog
 
 Finished work is recorded once: as the checked row in its onelog todo, with
-its completed time and proof (see Todo). A repo keeps only a version
-changelog (operator 2026-10-24): what each released version ships, written
-when a version is released. It is never a row per finished todo row and
-never a daily table. A repo's existing `docs/changelog.md` daily tables are
-history: read them, add no rows to them. A character page keeps no
+its completed time and proof (see Todo). No repo keeps a changelog file
+(operator 2026-12-22: "we'll have release notes on releases, not a
+development changelog"). The old files' entries are finished rows on each
+project's page. What a version ships is written on its release, from the
+finished rows. A fork keeps its upstream's changelog. A character page keeps no
 Changelog table; its checked todo rows are the record.
 
 ### When asked to show the changelog (`/changelog`)
 
 - `/changelog` with no args: show the project's checked todo rows (`todo`
-  lists them after the open ones), and the repo's version changelog if it
-  has one.
+  lists them after the open ones).
 - `/changelog add <description>`: say that finished work is a checked todo
   row now, and offer to add and check the row.
 - `/changelog show <date>`: the rows whose `done_at` is that day; the
@@ -816,7 +815,7 @@ the todo row.
 5. **Commit and push**: Stage the files you changed (source + docs), write a
    concise lowercase commit message, push immediately.
 6. **Check the todo row**: `todo_check` the row on the `endless` page, with
-   its proof in its Done when. Add nothing to CHANGELOG.md: it is history.
+   its proof in its Done when. There is no changelog file.
 
 Rules:
 - Don't update docs that aren't affected by the code changes

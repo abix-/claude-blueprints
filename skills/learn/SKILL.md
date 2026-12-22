@@ -45,7 +45,7 @@ For every Git repository:
    design changes, repeated rewrites, test gaps, and operational incidents.
 4. Use `git show --stat` before opening a full diff. Read the full `git show`
    diff for every likely learning signal. Read nearby authoritative design,
-   todo, changelog, project-state, and failure documentation when the change
+   onelog todo rows, project-state, and failure documentation when the change
    depends on that context.
 5. Record the repository path and commit hash for every candidate lesson. A
    recollection without source evidence is not enough.

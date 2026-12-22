@@ -81,8 +81,8 @@ skills. Then, before acting:
    documents and current evidence. Load the complete authoritative set
    (`docs/design.md`, `docs/authority.md`, `docs/construction.md`,
    `docs/brain.md`, `docs/body.md`, `docs/framework.md`, `docs/efficiency.md`,
-   `docs/todo.md`, `docs/design-resolution-plan.md`, each read completely from
-   disk, no summaries or excerpts) only when selecting a new batch, when
+   `docs/design-resolution-plan.md`, each read completely from disk, no
+   summaries or excerpts, and the open rows of the factoriobot todo in onelog) only when selecting a new batch, when
    records conflict or cannot identify the batch, or when the operator asks
    for a full review.
 
@@ -123,17 +123,17 @@ conflict, update the authority doc and todo first, then report the change.
 
 **Selecting a NEW batch requires the review gate:** review all work, attempts,
 and uncommitted diffs since the last gameplay movement through the canonical
-repository review workflow; review every remaining `docs/todo.md` item; read
+repository review workflow; review every open row of the factoriobot todo in onelog; read
 the complete authoritative document set; compare the evidence with the
 permanent goal, acceptance conditions, authority scores, foreground idle, fuel
 shortage, and last real gameplay movement. Only then select one batch that
 closes the nearest gameplay milestone through one shared design-aligned
-change. Record it in `docs/todo.md` and the `docs/authority.md` consolidation
+change. Record it on its onelog todo row and in the `docs/authority.md` consolidation
 queue before implementation code. More commands, commits, tests, or elapsed
 time never substitute for this review; remembered context does not prove the
 next step.
 
-**The batch record** in `docs/todo.md` is complete before code:
+**The batch record** on the onelog page is complete before code:
 
 | Field | Required content |
 |---|---|
@@ -272,7 +272,7 @@ per-test timestamps names the guilty tests), not theory.
 
 **Batch exit gate:** every known consumer on the canonical path; bypass count
 and enforcement support the new score; focused, broader, Lua, and full build
-pass; `docs/authority.md`, `docs/todo.md`, the resolution plan, and project
+pass; `docs/authority.md`, the onelog todo, the resolution plan, and project
 state report the same honest status; the verified change is pushed.
 
 ### 7. Accept in the live game
@@ -324,10 +324,10 @@ recorded dependency order, completion conditions, and efficiency limits.
   through the blocker lifecycle, never another identical attempt. Do not
   switch subsystems to manufacture activity; files, commands, commits, tests,
   and elapsed time are not movement.
-- **Closing todo rows:** code-landed is not closed. Before deleting an open
-  row: grep the attempt log for the defining failure string, write the proof
-  into `docs/changelog.md` (attempt id, playbook, executor outcome, log line
-  numbers), then delete. Counter-evidence in a later log reopens the row.
+- **Closing todo rows:** code-landed is not closed. Before checking off an
+  open row: grep the attempt log for the defining failure string, write the
+  proof into the row's Done when (attempt id, playbook, executor outcome, log
+  line numbers), then check it off. Counter-evidence in a later log reopens the row.
   Payload text containing an old error string is not evidence.
 
 Judge the attempt by the complete acceptance checklist in the batch record; if
@@ -341,8 +341,8 @@ verified shared change, at acceptance start and end, at milestones, on blocker
 change, and at useful boundaries; never leave the visible status unchanged
 over ten minutes of new evidence. Append every report verbatim to
 `docs/status-reports.md` under a UTC heading (append-only; never rewrite,
-backfill, or omit a field); keep the single current section of
-`docs/status.md` aligned in place; no third status file. The exact shape:
+backfill, or omit a field); keep Current state on the factoriobot page in
+onelog aligned in place; no other status file. The exact shape:
 
 ```text
 Unattended status report
@@ -393,7 +393,7 @@ priority, diagnosis, or a development phase.
 
 **End-of-window checkpoint:** finish the current safe boundary, leave the
 repository buildable (or state the exact failure and keep fixing while time
-remains), update `docs/status.md` and project state, commit and push verified
+remains), update the onelog page and project state, commit and push verified
 work, label incomplete work unverified instead of hiding or claiming it, and
 publish one final report. Elapsed time never completes an objective.
 
@@ -407,7 +407,7 @@ documented acceptance objective is fully proved.
 canonical review confirms dependency order and completion conditions; the
 selected authorities have zero known bypasses with rubric-supported scores;
 focused, broader, Lua, and full build pass; `docs/authority.md`,
-`docs/todo.md`, `docs/design-resolution-plan.md`, project state, and gameplay
+the onelog todo, `docs/design-resolution-plan.md`, project state, and gameplay
 evidence agree; everything is pushed. If an earlier-priority authority remains
 open, select it and continue. Never claim the project goal complete from one
 local fix, test, commit, runner termination, or milestone.
@@ -423,8 +423,9 @@ waste) -> `docs/efficiency.md`. Construction (blueprints, stages, main bus) ->
 Player-facing words -> `docs/terminology.md`. DRY/ownership ->
 `docs/authority.md`. Transport/latency/UDP-vs-RCON ->
 `docs/transport-latency.md` (locked split; measure before changing pipes).
-Live findings -> `docs/todo.md`. Dated shipped history -> the one repo-wide
-`docs/changelog.md`; never add changelog sections to design docs. Condensed
+Live findings -> the onelog todo, with long evidence in
+`docs/bot-write-ups.md`. Dated shipped history -> the finished rows of the
+onelog todo; never add changelog sections to design docs. Condensed
 origin: `docs/history.md`.
 
 **Documentation contract:** one canonical design statement in one owning doc,
@@ -437,8 +438,7 @@ statement. Write and commit the failing proof before implementation; update
 state only from current evidence; when a statement changes, change its proof
 in the same documentation batch; never mark CODE-VERIFIED because code was
 written or LIVE-VERIFIED because a unit test passed. Keep only the rationale
-the statement needs; history goes to the changelog, unfinished work to the
-todo.
+the statement needs; history and unfinished work go to the onelog todo.
 
 ## The shape
 

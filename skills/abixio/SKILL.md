@@ -43,7 +43,6 @@ you are touching:
 | --------------------------------- | --------------------------------------------------------- |
 | `docs/index.md`                   | Overview + status + what works / what's rough             |
 | `docs/architecture.md`            | End-to-end design + module map                            |
-| `docs/status.md`                  | Scorecard (consensus, clustering, etc.): current %      |
 | `docs/write-path.md`              | Canonical PUT flow, tier routing, per-tier timings        |
 | `docs/write-wal.md`               | WAL design + perf (zero-copy hot path, mmap segment, ack-after-append) |
 | `docs/write-cache.md`             | RAM write cache, peer replication semantics               |
@@ -69,7 +68,6 @@ you are touching:
 | `docs/benchmark-requirements.md`  | Fairness rules + bench spec                               |
 | `docs/comparison.md`              | abixio vs MinIO vs RustFS vs SeaweedFS                    |
 | `docs/security-review.md`         | Threat model + kovarex review notes                       |
-| `docs/todo.md`                    | Open work, ranked                                         |
 | `docs/img/`                       | Diagrams                                                  |
 
 ### Source layout ([`abix-/abixio`](https://github.com/abix-/abixio))
@@ -180,7 +178,8 @@ flag. Documented as a design gap that was closed.
   `/raft/peers`, `/raft/primary`, `/raft/bootstrap`, `/raft/join`,
   `/raft/leave`, `/raft/snapshot`.
 
-`docs/status.md` Consensus bumped 0 -> 5/10, Clustering 5 -> 6/10.
+The scores (consensus, clustering and the rest) are on the `abixio` page in
+onelog.
 
 ### Observability
 
@@ -328,7 +327,7 @@ Pre-run guards: wipe `--tmp-dir` contents + check free space
 - Always `k3sc cargo-lock` (never bare `cargo`).
 - Always read the authoritative `docs/<subject>.md` before
   changing that subject; the docs are the spec.
-- `docs/todo.md` carries the priority list (kovarex review +
+- The todo on the `abixio` page in onelog carries the priority list (kovarex review +
   foundations before features).
 - ASCII source/docs/commits; commits lowercase, push immediately.
 - Each tier doc owns its perf numbers; don't duplicate perf
