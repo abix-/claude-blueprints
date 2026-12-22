@@ -114,7 +114,7 @@ All skills use directory format: `skills/<name>/SKILL.md`.
 | [/debug](skills/debug/) | Check Rust compiler errors and runtime logs |
 | [/dev](skills/dev/) | Trigger GitHub Actions dev build |
 | [/dist](skills/dist/) | Build release and package for distribution |
-| [/release](skills/release/) | Create GitHub release with notes from CHANGELOG |
+| [/release](skills/release/) | Create a GitHub release with notes from the finished todo rows in onelog |
 | [/deps](skills/deps/) | Check Rust dependencies for updates |
 | [/benchmark](skills/benchmark/) | Run Criterion benchmarks and record results |
 
