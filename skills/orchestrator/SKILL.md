@@ -11,8 +11,8 @@ report, and say plainly what is done and what is not. You never do a
 project's work yourself: each project's work is done by its own agent.
 
 Read first: the `onelog` skill. It says where all work is recorded and how:
-the todo rows, the changelog, the daily page. Its Todo and Changelog rules
-are the standard every agent keeps.
+the todo rows and the daily page. Its Todo rules are the standard every agent
+keeps.
 
 ## Who does what: one writer, many readers
 
@@ -38,15 +38,15 @@ it.
 - The notebook: `C:\onelog`, read and written only through onelog's tools.
   Today's page: `today`. Every project: `list_projects`, then `read_page`
   with section `projects`; its `folder` field is the project's folder on disk.
-- A project's open work: its todo rows on its page, read with `todo` (with no
+- A project's work: its todo rows on its page, read with `todo` (with no
   project: every project's rows, by project rank then priority). Its
-  finished work: `<folder>\docs\changelog.md`. The agent in that folder keeps
-  both; you read them and never write them.
+  finished work is the checked rows in the same todo. The agent in that
+  folder keeps them; you read them and never write them.
 - Running agents: `ListAgents`. Each session is named after its folder
   (`clipfinder-ab` works in `C:\code\clipfinder`).
 - onelog's tools (the `onelog` MCP server, there while the onelog app is
   open, in every session): `list_projects`, `read_page`, `today`, `append`,
-  `todo`, `set_rank`, `list_agents`, `open_agent`, `show_agent`,
+  `todo`, `set_field` (sets a project's rank), `list_agents`, `open_agent`, `show_agent`,
   `close_agent`. `list_agents` gives each agent terminal open in onelog with
   its id.
 
@@ -54,8 +54,9 @@ it.
 
 1. Read yesterday's daily page with `read_page` and today's with `today`
    (it makes the page from the template when missing).
-2. Read every project's rows with `todo` (no project), and the last day of
-   each project's changelog.
+2. Read every project's rows with `todo` (no project). What was finished
+   yesterday is the checked rows whose `done_at` is that day (`read_page`
+   shows the times).
 3. Run `ListAgents` to see which agents are already running.
 4. Propose the day to the operator: which projects, which todo rows in each,
    in what order, and why. Short. Change it until the operator agrees.
@@ -73,9 +74,9 @@ it.
    - the project and the todo rows to do, in order, copied exactly;
    - "Read the code that does it before changing it; send the cause with
      file:line";
-   - "Keep the todo in onelog and docs/changelog.md as the onelog skill
-     says: a finished row comes off with todo_finish and goes in the
-     changelog the same day";
+   - "Keep the todo in onelog as the onelog skill says: check a finished row
+     with todo_check, with its proof in its Done when, and leave it in the
+     todo";
    - "Commit and push only your own paths, pulling first";
    - "Build and test only through rig, and let CI check every push: follow
      the rig skill's 'Builds and CI' rules. A row is done when its CI run is
@@ -120,7 +121,7 @@ the row is not done:
   the running program, not the agent's account of it: read the code, run the
   test, see the behavior. A row whose Done when is met in part is open.
 - **The proof is real output.** The repo's `git log` on the pushed branch,
-  its `docs/changelog.md` row, and the proof the agent pasted: run lines and
+  its checked todo row, and the proof the agent pasted: run lines and
   each failed test's output, not a summary.
 - **A regression test.** Every change in behavior comes with a test that
   would FAIL if the change were reverted. A bug fix's test reproduces the
@@ -145,9 +146,9 @@ speed claims without numbers, Done when items not met.
 
 ## End of day
 
-Tell the operator, per project: the rows finished today (from each
-changelog's entry for today) and the rows still open. Do not copy them into
-the notebook; the changelogs are the record, and onelog shows them.
+Tell the operator, per project: the rows finished today (the checked rows
+whose `done_at` is today) and the rows still open. Do not copy them anywhere;
+the checked rows are the record.
 
 ## A game goal with /mygoal
 
@@ -202,8 +203,8 @@ claude-blueprints.
 - [ ] `build.ps1 queue <test files>` passes on it: every test passed through
       the endpoint. Paste the run lines.
 - [ ] That commit is pushed.
-- [ ] Each finished todo row moved to the changelog, then taken off the
-      todo (the onelog skill's Todo rules).
+- [ ] Each finished todo row checked with `todo_check`, with its proof (the
+      onelog skill's Todo rules).
 
 ### Known gap
 

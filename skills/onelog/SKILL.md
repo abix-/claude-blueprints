@@ -390,7 +390,10 @@ These rules govern every project's todo. Follow them exactly.
 - `/todo` with no args: show the project's rows.
 - `/todo add <description>`: `todo_add`. Ask for priority and system if not
   obvious from context.
-- `/todo done <row>`: before checking a row, read the project's design
+- `/todo done <row>`: a design review, only when the operator types it. An
+  agent working a row checks it itself, by the Todo rules above, and does not
+  wait for approval (operator 2026-12-21). Before checking the row, read the
+  project's design
   docs (`docs/design.md`, `docs/authority.md`, `docs/construction.md`, or
   whatever the project uses) and verify the row's "Done when" claim aligns
   with the documented design. Check for sabotage: new competing models,
@@ -518,7 +521,8 @@ state", tables, dashboards, coverage snapshots, captured logs, code-shape
 sketches, examples, verbatim quotes, narrative. None of it lives in the todo.
 
 This is the ONE rule the rest of this section implements. Design
-documentation goes to its subject doc; status goes to `status.md`; a doctrine
+documentation goes to its subject doc; status goes to the project page's
+Current state; a doctrine
 block with a thin actionable core leaves the doctrine in the doc and keeps
 the task. Same move every time: fold the data into the authoritative doc,
 leave the task plus a link.
@@ -627,50 +631,46 @@ The test for any residual line: can someone DO it and check it off? If it
 explains or justifies, it is documentation, so move it. If it is "build / add
 / fix / port X", it is a todo, so keep it.
 
-### Status and root-cause analysis go in ONE living status.md
+### Status and root-cause analysis go in the project page's Current state
 
 A todo holds actionable items. It is NOT the place for "current state"
 narrative: root-cause analysis, investigation write-ups, "honest status",
 "what shipped / what didn't", "where we are now". That is STATUS, and status
-belongs in ONE living `status.md` that explains the current state and what we
-are doing.
+belongs under the project page's Current state heading in onelog, never in a
+repo file (operator 2026-12-21). A repo's existing `docs/status.md` is history
+until it is moved: read it, do not update it.
 
-`status.md` is handled DIFFERENTLY from every other relocation in this
+Current state is handled DIFFERENTLY from every other relocation in this
 section, and the difference is the whole point:
 
 - **Every other target is append-only** (the doctrine lands under a new
-  `### <anchor>` and accumulates; old records are kept). **status.md is the
-  opposite: ONE file, UPDATED in place.** It is a single snapshot of current
-  reality, not a log. You REWRITE the relevant section so it reflects what is
-  true now, and you REPLACE stale status rather than appending a new dated
-  entry beside it.
+  `### <anchor>` and accumulates; old records are kept). **Current state is
+  the opposite: UPDATED in place.** It is a single snapshot of current
+  reality, not a log. You REWRITE it so it reflects what is true now, and you
+  REPLACE stale status rather than appending a new dated entry beside it.
 - So status does NOT go through the append-under-anchor MOVE path or the
-  generic tool. You edit `status.md` directly: fold the current-state facts
-  in, overwrite any line that is now stale, then remove the status/root-cause
+  generic tool. You edit the page directly: fold the current-state facts in,
+  overwrite any line that is now stale, then remove the status/root-cause
   prose from the todo.
-- If `status.md` does not exist yet, create it once (current state + what we
-  are doing now); thereafter only update it.
-- VERIFY for status is "is the current fact represented in status.md?", not a
-  verbatim line-check (you are condensing and replacing, not copying). Confirm
-  the fact is there, then delete from the todo.
+- VERIFY for status is "is the current fact on the page?", not a verbatim
+  line-check (you are condensing and replacing, not copying). Confirm the fact
+  is there, then delete from the todo.
 
 A root-cause write-up that is still being chased is the tricky case: the
-FINDINGS and current state go in status.md; the remaining concrete fix steps
-stay in the todo as actionable items. Same split as design documentation,
-just routed to status.md instead of a subject doc.
+FINDINGS and current state go on the page; the remaining concrete fix steps
+stay in the todo as actionable items.
 
-**Every subsystem in status.md carries a brutal X/10 maturity rating.** 10/10
-means complete: it needs NO updates for 10 years AND is perfect, free of ALL
-bugs. Anything actively churning, missing features, or carrying a single open
-bug is well below 10. Rate honestly and low. The rating exists to show where
-the real risk is, not to flatter. Put a one-line legend at the top of
-status.md and the rating on each subsystem (e.g. `## Pump transport -- 3/10`),
-and re-rate when you update that subsystem's state.
+**Every subsystem carries a brutal X/10 maturity rating**, as a row in the
+page's features table (`set_feature`; see Project page). 10/10 means complete:
+it needs NO updates for 10 years AND is perfect, free of ALL bugs. Anything
+actively churning, missing features, or carrying a single open bug is well
+below 10. Rate honestly and low. The rating exists to show where the real risk
+is, not to flatter. Re-rate when you update that subsystem's state.
 
-**status.md is the status of the ENTIRE system, not just the parts with todo
+**The features table covers the ENTIRE system, not just the parts with todo
 entries.** Cover every runtime component and subsystem (for jbot: the pump /
 transport, the brain and each of its subsystems, the Discord bot). A component
-with zero open todo items still gets a section and a rating, so the doc is a
+with zero open todo items still gets a row and a rating, so the table is a
 complete health board at a glance, never a partial view skewed toward
 whatever happened to be in the backlog.
 
@@ -765,11 +765,11 @@ target docs, so the registry only needs current jobs.
   "some work is still open" keeps documentation in the wrong file.
 - **Treating status / root-cause analysis as a todo.** "Honest status", "what
   shipped", investigation write-ups, and "current state" notes are status,
-  not actionable items. They go in `status.md`.
+  not actionable items. They go in the project page's Current state.
 - **Appending status instead of updating it.** Status is ONE current
   snapshot. Appending dated status entries (or relocating it under a
   `### <anchor>` like a doctrine) recreates the log-in-the-wrong-place
-  problem. Update `status.md` in place and replace stale lines.
+  problem. Update Current state in place and replace stale lines.
 - **Leaving DATA in the todo.** Tables, dashboards, coverage snapshots,
   captured logs, examples, narrative: none of it is a task. Fold it into the
   authoritative doc (or drop + link if a registry already owns it). The todo
@@ -786,8 +786,8 @@ target docs, so the registry only needs current jobs.
   prose a todo. Move the doctrine to the design doc; keep only the actionable
   items.
 - "This is a root-cause write-up / honest status / current state." That is
-  status, not a todo. Fold it into `status.md` (update in place, replace stale
-  lines) and remove it from the todo; keep only the remaining fix steps.
+  status, not a todo. Fold it into the project page's Current state (update in
+  place, replace stale lines) and remove it from the todo; keep only the remaining fix steps.
 - "This table / dashboard / example / capture is useful here." It is DATA,
   not a task. Fold it into the authoritative doc, or drop it and link if a
   registry already owns it. The todo keeps only concrete tasks + context
@@ -797,8 +797,8 @@ All of these mean: do not delete yet. Re-run VERIFY first.
 
 ## Finishing work in endless (`/done`)
 
-After completing feature work in endless: update docs, changelog, commit, and
-push.
+After completing feature work in endless: update docs, commit, push, and check
+the todo row.
 
 1. **Run clippy**: `k3sc cargo-lock clippy --manifest-path
    /c/code/endless/rust/Cargo.toml 2>&1`. Fix any warnings before proceeding.
@@ -813,10 +813,10 @@ push.
      issues, ratings)
    - If a new system was added, create a new doc and add it to the
      docs/README.md index
-5. **Update CHANGELOG.md**: Add entry describing what changed. Follow
-   existing format.
-6. **Commit and push**: Stage all changed files (source + docs + changelog),
-   write a concise lowercase commit message, push immediately.
+5. **Commit and push**: Stage the files you changed (source + docs), write a
+   concise lowercase commit message, push immediately.
+6. **Check the todo row**: `todo_check` the row on the `endless` page, with
+   its proof in its Done when. Add nothing to CHANGELOG.md: it is history.
 
 Rules:
 - Don't update docs that aren't affected by the code changes

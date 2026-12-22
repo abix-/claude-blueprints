@@ -176,7 +176,7 @@ The GitHub issue skills (`/issue`, `/n`, `/review`, `/approve`, `/reject`) are d
 | Skill | Description |
 |-------|-------------|
 | [/ctop](claude/skills/ctop/) | Dashboard of k3s agent pods, GitHub issue status, and cluster health |
-| [/done](claude/skills/done/) | Finish feature work in Endless: docs, changelog, commit, push |
+| [/done](claude/skills/done/) | Finish feature work in Endless: docs, commit, push, check the todo row |
 
 `/1note` (OneNote reader) and the empty `/timberbot` are retired: [archive/skills](archive/skills/).
 

@@ -8,7 +8,7 @@ description: "List all available slash commands grouped by workflow stage"
 
 | Command | What it does | When to use |
 |---------|-------------|-------------|
-| `/onelog` | Record and handle all work: todo rows, docs/changelog.md, the daily page, cleanup, finishing work (endless's docs and changelog checklist included) | Starting or finishing work, `/todo`, `/changelog`, `/done` |
+| `/onelog` | Record and handle all work: todo rows (open and finished), the daily page, cleanup, finishing work (endless's docs checklist included) | Starting or finishing work, `/todo`, `/changelog`, `/done` |
 | `/orchestrator` | Run several agents for the operator's design: the day's plan, one agent per project, checking every report; a `/mygoal` game goal | Starting the day, or making this session the orchestrator |
 | `/debate` | Two sessions review one design by message | A design worth a second session's review |
 
@@ -24,7 +24,7 @@ The GitHub issue skills (`/issue`, `/n`, `/review`, `/approve`, `/reject`) are d
 | `/benchmark` | Run Criterion benchmarks, record to performance.md | Perf work or baseline collection |
 | `/dev` | Trigger GitHub Actions dev build | Push a dev channel build |
 | `/dist` | Build release and package for distribution | Ship a release build |
-| `/release` | Create GitHub release from CHANGELOG | Tag and publish a release |
+| `/release` | Create GitHub release from the finished todo rows | Tag and publish a release |
 
 ## Game Interaction (requires running game)
 

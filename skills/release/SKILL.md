@@ -1,6 +1,6 @@
 ---
 name: "release"
-description: "Create a GitHub release with notes from CHANGELOG, triggers build workflow"
+description: "Create a GitHub release with notes from the finished todo rows in onelog, triggers build workflow"
 ---
 ## Steps
 
@@ -18,20 +18,20 @@ cd /c/code/endless && git status --porcelain && git log origin/main..HEAD --onel
 
 If dirty or unpushed, stop and tell the user.
 
-3. **Find previous release tag**: Get the tag before the new one to determine the changelog range.
+3. **Find previous release tag**: Get the tag before the new one and its date, to know which finished work is new.
 
 ```bash
 cd /c/code/endless && git tag -l 'v*' | sort -V | tail -1
 ```
 
-4. **Build release notes**: Read CHANGELOG.md entries since the last release tag. Write notes that make a player want to download the update.
+4. **Build release notes**: Read the `endless` project page in onelog with `read_page` and take the checked todo rows whose `done_at` is after the last release tag's date. For work finished before 2026-12-21, also read the CHANGELOG.md entries since that tag. Write notes that make a player want to download the update.
 
    **Voice**: Write for the player, not the developer. Every bullet should answer "what can I do now?" or "what's better now?". Never "what did we refactor."
 
    **Format**: `- **Short Title** - one sentence that sells the feature or explains why they should care`
 
    **Process**:
-   - Group dozens of changelog entries into 6-10 player-facing bullets
+   - Group dozens of finished rows into 6-10 player-facing bullets
    - Lead with the biggest new features (things the player can see and interact with)
    - Combine related entries (e.g. "added towers" + "tower inspector" + "tower stats tuning" = one Tower bullet)
    - Internal/architectural work gets ONE bullet max ("Performance & Stability" or similar), only if significant

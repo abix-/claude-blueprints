@@ -37,7 +37,7 @@
 ## Documentation and project state
 
 - Use existing authoritative documents. Do not create parallel design documents.
-- Keep unfinished work in the existing todo, shipped history in the repository changelog, and durable design in the owning design document.
+- Keep all work in the project's todo in onelog: open rows are unfinished work, checked rows are finished work. Keep durable design in the owning design document.
 - Record project state in onelog, by the onelog skill: the project page's Current state, its todo rows, and the daily page. Repos have no `project_state.md`; the old ones are kb pages named `<project>-codex-project-state`.
 - Never put secrets, tokens, credentials, or authentication data in project state or documentation.
 

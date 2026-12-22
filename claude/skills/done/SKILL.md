@@ -1,6 +1,6 @@
 ---
 name: done
-description: Finish feature work in endless. Update docs and changelog, commit, and push.
+description: Finish feature work in endless. Update docs, commit, push, and check the todo row in onelog.
 ---
 # Done
 
