@@ -1,11 +1,12 @@
 ---
 name: "rig"
-description: "Personal operator CLI (C:\\Users\\Abix\\bin\\rig.exe, repo abix-/rig). Single entry point for builds, checks, installs, swaps, restarts, releases, multi-repo git, CI, disk cleanup, process triage, Windows diagnostics/security/hardening, encrypted backups, config sync, AI usage/search/debate, text dehyphen, 3D/Blender/photo-to-3D, MP4/media forensics, and Ghidra/binary reverse engineering. Read before any build, test run, push, diagnostics, backups, or domain helper scripts: every agent builds through rig and lets CI check."
-version: "1.3"
+description: "Personal operator CLI (~/bin/rig.exe, repo abix-/rig). Single entry point for builds, checks, installs, swaps, restarts, releases, multi-repo git, CI, disk cleanup, process triage, Windows diagnostics/security/hardening, encrypted backups, config sync, AI usage/search/debate, text dehyphen, 3D/Blender/photo-to-3D, MP4/media forensics, and Ghidra/binary reverse engineering. Read before any build, test run, push, diagnostics, backups, or domain helper scripts: every agent builds through rig and lets CI check."
+metadata:
+  version: "1.4"
 ---
 # rig Operator CLI
 
-`rig` (`C:\Users\Abix\bin\rig.exe`, repo `C:\code\rig`, `abix-/rig`) is the single personal operator CLI across all repos and workstation workflows. Use `rig` instead of ad-hoc PowerShell/Python wrappers or bare `cargo`.
+`rig` (`~\bin\rig.exe`, repo `C:\code\rig`, `abix-/rig`) is the single personal operator CLI across all repos and workstation workflows. Use `rig` instead of ad-hoc PowerShell/Python wrappers or bare `cargo`.
 
 Workspace layout (8 crates): `rig-core`, `rig-build`, `rig-ops`, `rig-ai`, `rig-3d`, `rig-media`, `rig-re`, and `rig`.
 

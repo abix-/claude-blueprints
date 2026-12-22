@@ -219,8 +219,7 @@ choices.
   message.
 - No `Co-Authored-By`. No emoji.
 - Don't commit secrets, large binaries, build artifacts. Use
-  `.gitignore`. Stray `.cargo-build.lock` in this repo (now gone)
-  is the cautionary tale.
+  `.gitignore`.
 - Push immediately after commit. Long-lived local branches drift.
 
 ## Verification before claiming done

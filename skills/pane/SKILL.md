@@ -29,8 +29,8 @@ A **PUBLIC** repo can **NEVER** depend on a **PRIVATE** repo. Dependency arrows 
                 |        |  (all 39 public mods + external clones build cleanly)
                 |        |
   PRIVATE:  abix-/topside ------> abix-/pane (PRIVATE, flat root pane/pane-*)
-                                   ├── 13 fast infra/GUI/RPG/brain crates (default-members)
-                                   └── pane-game (32 private topside-only modules -> modforge)
+                                   |-- 13 fast infra/GUI/RPG/brain crates (default-members)
+                                   `-- pane-game (32 private topside-only modules -> modforge)
 ```
 
 - **"Would a random modder cloning `abix-/modforge` need this?"** -> Put it in **public `abix-/modforge`** (`topside` consumes `modforge` directly with zero duplication).

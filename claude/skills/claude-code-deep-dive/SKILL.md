@@ -257,23 +257,23 @@ The Claude API is **stateless**. Every API call sends the entire conversation fr
 
 The "cache" is the **cloning machine**. A KV tensor checkpoint, not a result cache. The server recognizes "I've computed attention for this exact token prefix before" and skips the transformer forward pass for those tokens. But it still loads the tensors, allocates GPU memory, and attends over cached positions during generation. The clone still needs to be built. The machine just builds it faster.
 
-What Anthropic calls "cache read tokens" is the **cost of the cloning machine**. 90% off full input price. You still pay 10% for every token of every prior turn, every single time. And like Angier's machine, you pay every performance.
+What Anthropic calls "cache read tokens" is the **cost of the cloning machine**. 90% off full input price or more, depending on the model. You still pay the rest for every token of every prior turn, every single time. And like Angier's machine, you pay every performance.
 
 ### Pricing reality
 
-Per-million-token rates (from `modelCost.ts`):
+Per-million-token rates, checked 2026-12-22 against the [pricing page](https://platform.claude.com/docs/en/about-claude/pricing), which is the authority:
 
-| Model | Input | Cache Write | Cache Read | Cache Savings |
+| Model | Input | Cache Write (5 min) | Cache Read | Cache Savings |
 |-------|-------|-------------|------------|---------------|
-| Opus 4.6 | $5.00 | $6.25 | $0.50 | 90% off input |
-| Opus 4.6 fast | $30.00 | $37.50 | $3.00 | 90% off input |
-| Sonnet 4.6 | $3.00 | $3.75 | $0.30 | 90% off input |
-| Opus 4/4.1 | $15.00 | $18.75 | $1.50 | 90% off input |
-| Haiku 4.5 | $1.00 | $1.25 | $0.10 | 90% off input |
+| Fable 5.2 | $8.00 | $10.00 | $0.20 | 97.5% off input |
+| Opus 5.6 | $4.00 | $5.00 | $0.20 | 95% off input |
+| Sonnet 5.6 | $2.00 | $2.50 | $0.10 | 95% off input |
+| Haiku 5.5, prompt up to 100K | $0.10 | $0.125 | $0.01 | 90% off input |
+| Haiku 5.5, prompt over 100K | $0.50 | $0.625 | $0.05 | 90% off input |
 
-Cache writes are 1.25x input price. They're the cost of creating the KV checkpoint. Amortized across subsequent reads.
+Cache writes are 1.25x input price for the 5-minute cache and 2x for the 1-hour cache. They're the cost of creating the KV checkpoint. Amortized across subsequent reads.
 
-Real-world example: 2.1 billion tokens/week on Haiku, 99.7% cache reads. Without caching: ~$2,120. With caching: ~$220. A stateful session API would reduce this to ~$9.
+Real-world example, at Haiku 4.5's prices ($1.00 input, $0.10 cache read): 2.1 billion tokens/week, 99.7% cache reads. Without caching: ~$2,120. With caching: ~$220. A stateful session API would reduce this to ~$9.
 
 ### How cache_control markers are placed
 
@@ -509,7 +509,7 @@ Compaction is not free. The summary API call is itself a full Prestige:
 - Generates ~5-20K tokens of summary output (at output token rates, 5x input)
 - Then post-compact re-reads files (more tokens next turn)
 
-On a 200K context compaction with Opus 4.6: ~$0.15-0.25 per compaction.
+On a 200K context compaction with Opus 5.6 (prices of 2026-12-22, $20 per million output): $0.04 to read the cache plus $0.10-0.40 of summary, ~$0.14-0.44 per compaction.
 
 ### When it triggers
 
@@ -655,4 +655,4 @@ The cloning machine's cost scales with **script length x number of performances*
 
 3. **Fewer performances** (shorter sessions): Start fresh conversations more often. A 50-turn session means 50 Prestiges. Five 10-turn sessions mean 50 Prestiges too, but with much shorter scripts at peak.
 
-4. **Cheaper performers** (model choice): Haiku at $0.10/Mtok cache read vs Opus at $0.50/Mtok. But a smarter model that finishes in fewer turns can be cheaper overall. Fewer performances beats cheaper clones.
+4. **Cheaper performers** (model choice): Haiku 5.5 at $0.01-0.05/Mtok cache read vs Opus 5.6 at $0.20/Mtok (2026-12-22). But a smarter model that finishes in fewer turns can be cheaper overall. Fewer performances beats cheaper clones.

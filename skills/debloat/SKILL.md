@@ -4,7 +4,7 @@ description: "Strip Windows of junk services, AppX packages, scheduled tasks, st
 ---
 # Windows Debloat
 
-Audit and remove Windows bloat. **Use `rig` first** (`C:\Users\Abix\bin\rig.exe`, see the `rig` skill) before writing ad-hoc PowerShell:
+Audit and remove Windows bloat. **Use `rig` first** (`~\bin\rig.exe`, see the `rig` skill) before writing ad-hoc PowerShell:
 
 - Hardening and toggles: `rig sys debloat [status|apply|revert]`, `rig sys brave [status|apply|revert]`, `rig sys wsl [status|off|on]`, `rig sys wlan [status|off|on]`, `rig sys startup`, `rig sys discord [status|disable|restore|watch|register|unregister]`.
 - Security and diagnostics: `rig sec status|updates|logs|firewall|trust|apps`, `rig diag io|crashes|net|sample|hang|chrome`, `rig doctor --all`.
@@ -373,7 +373,7 @@ Done, with revert for each:
 | Bonjour Service: registry Start=4, stopped | `Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Services\Bonjour Service' -Name Start -Value 2; Start-Service 'Bonjour Service'` |
 | UserOOBEBroker killed; HKCU UserProfileEngagement ScoobeSystemSettingEnabled=0; ContentDeliveryManager SilentInstalledAppsEnabled, SystemPaneSuggestionsEnabled, SubscribedContent-338389/310093/338388 = 0 | set those values back to 1 |
 | cus.exe (CHERRY Utility Software) killed; Run entry removed from `HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run` | `Set-ItemProperty -Path 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run' -Name 'CHERRY Utility Software' -Value '"C:\Program Files (x86)\CHERRY Utility Software\cus.exe" --minimized'` |
-| OneDrive killed; HKCU Run OneDrive entry removed; 3 OneDrive scheduled tasks disabled | `Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name OneDrive -Value '"C:\Users\Abix\AppData\Local\Microsoft\OneDrive\OneDrive.exe" /background'; Get-ScheduledTask | Where-Object TaskName -like 'OneDrive*' | Enable-ScheduledTask` |
+| OneDrive killed; HKCU Run OneDrive entry removed; 3 OneDrive scheduled tasks disabled | `Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name OneDrive -Value ('"{0}\Microsoft\OneDrive\OneDrive.exe" /background' -f $env:LOCALAPPDATA); Get-ScheduledTask | Where-Object TaskName -like 'OneDrive*' | Enable-ScheduledTask` |
 | FileCoAuth.exe killed | relaunches itself |
 | Defender real-time off via section 7 (Tamper Protection was already off) | section 7 revert |
 | OneDrive uninstalled with `winget uninstall Microsoft.OneDrive` (winget printed exit code 2147747483 but exe, uninstall entry and processes were all gone) | `winget install Microsoft.OneDrive` |

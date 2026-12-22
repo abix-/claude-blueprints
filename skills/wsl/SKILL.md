@@ -8,7 +8,7 @@ WSL2 runs Ubuntu 24.04 on this Windows 10 Home N machine. k3s and BuildKit run i
 
 - Distro: Ubuntu-24.04 (WSL2)
 - Networking: NAT mode (Windows 10 does not support mirrored networking)
-- Resource limits: `C:\Users\Abix\.wslconfig` (8GB RAM, 4 cores, 4GB swap)
+- Resource limits: `~\.wslconfig` (8GB RAM, 4 cores, 4GB swap)
 - Passwordless sudo: configured for user `abix`
 - systemd: enabled (`/etc/wsl.conf` has `[boot] systemd=true`)
 - Services: k3s, buildkit (both auto-start via systemd)
@@ -53,17 +53,17 @@ WSL2 NAT IP changes on every restart:
 # get new IP
 wsl -d Ubuntu-24.04 -- bash -c "hostname -I | awk '{print \$1}'"
 ```
-Then update `C:\Users\Abix\.kube\config` server field with the new IP.
+Then update `~\.kube\config` server field with the new IP.
 
 ### Update .wslconfig resource limits
-Edit `C:\Users\Abix\.wslconfig`. Requires `wsl --shutdown` and relaunch.
+Edit `~\.wslconfig`. Requires `wsl --shutdown` and relaunch.
 
 ## Installed tools (inside WSL2)
 
 - k3s (kubernetes) -- `sudo k3s kubectl ...`
 - nerdctl 2.0.4 -- `sudo nerdctl --address /run/k3s/containerd/containerd.sock ...`
 - BuildKit. Systemd service, uses k3s containerd with namespace k8s.io
-- kubectl (Windows): `C:\Users\Abix\AppData\Local\Microsoft\WinGet\Packages\Kubernetes.kubectl_Microsoft.Winget.Source_8wekyb3d8bbwe\kubectl.exe`
+- kubectl (Windows): `~\AppData\Local\Microsoft\WinGet\Packages\Kubernetes.kubectl_Microsoft.Winget.Source_8wekyb3d8bbwe\kubectl.exe`
 
 ## Troubleshooting
 

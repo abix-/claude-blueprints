@@ -19,7 +19,7 @@ version: "2.7"
 
 ## Sync
 
-`rig sync` (`C:\Users\Abix\bin\rig.exe`) is the one tool that installs this repository
+`rig sync` (`~\bin\rig.exe`) is the one tool that installs this repository
 over the live runtime directories and reports what differs (replacing the retired `sync.ps1`).
 
 ```powershell
@@ -364,7 +364,7 @@ Claude and Codex read different config trees. A hook written for one runtime
 must never fire for the other, and never for a third tool:
 
 - Keep Claude hooks under the Claude tree (`claude/hooks`, `claude/settings.json`)
-  and Codex hooks under the Codex tree. `sync.ps1 -Runtime <name>` installs one
+  and Codex hooks under the Codex tree. `rig sync apply --runtime <name>` installs one
   side; a hook that lands in both trees will fire twice.
 - Never wire a runtime's hook proofs into a shared repo script. A restart
   script that ran Codex hook guardrail proofs blocked the game launch for the
@@ -439,9 +439,9 @@ Custom bash script that renders session info below the prompt. File: `~/.claude/
 
 ### Windows: DISABLED. Zombie process bug
 
-On Windows, statusline spawns `bash.exe` (Git Bash) per update. These are never killed when the parent exits. No signal propagation through MSYS2. Produces ~1 orphan/minute. 88 zombies observed in under 2 hours.
+Measured 2026-03-04, not since: on Windows the statusline spawned `bash.exe` (Git Bash) per update, and they were never killed when the parent exited. 88 zombies in under 2 hours. An inline `jq` command spawned bash.exe too.
 
-Tracked in [#18405](https://github.com/anthropics/claude-code/issues/18405). Inline `jq` command still spawns bash.exe, so no user-side fix exists. Statusline is disabled in settings.json until resolved.
+Reported on [#18405](https://github.com/anthropics/claude-code/issues/18405), which was closed 2026-04-01 for inactivity, with no fix named (checked 2026-12-22). Before turning the statusline on again, count `bash.exe` processes over an hour.
 
 ### Setup
 
@@ -563,4 +563,4 @@ with a dash, so a repo at `<drive>:\code\<repo>` becomes `C--code-<repo>`.
 
 ## Notes
 
-`permissions.deny` in settings.json is broken. [#6699](https://github.com/anthropics/claude-code/issues/6699). Use hooks instead.
+`permissions.deny` in settings.json works: [#6699](https://github.com/anthropics/claude-code/issues/6699), which said it did not, was closed as completed 2025-09-02 (checked 2026-12-22). The path form matters: in that issue `Read(~/.env)` blocked the home folder's file, `Read(/.env)` the project's, and `Read(/**/.env)` any in the project's subfolders. Test a new rule before relying on it.

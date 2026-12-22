@@ -36,8 +36,8 @@ Use this exact format:
 ```
  CHOICE                        SOURCE              EVIDENCE
  ------------------------------------------------------------------------------------------
- used ASCII table format       CLAUDE.md:24        "NEVER use Unicode...ALWAYS use ASCII"
- ended with confidence rating  CLAUDE.md:26        "ALWAYS end every response with..."
+ wrote the file in ASCII       CLAUDE.md:<line>    "ASCII only in files and commits..."
+ ended with confidence rating  CLAUDE.md:<line>    "ALWAYS end with a confidence rating..."
  read file before editing      system prompt       "read it first...before suggesting modifications"
  assumed user wanted X         inference           (no source -- I filled in a gap)
  ...

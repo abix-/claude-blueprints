@@ -192,7 +192,7 @@ The GitHub issue skills (`/issue`, `/n`, `/review`, `/approve`, `/reject`) are d
 |--------|-------------|
 | [google_search.py](scripts/google_search.py) | Headless Google search helper |
 
-Retired scripts absorbed into `rig` (`C:\Users\Abix\bin\rig.exe`): `sync.ps1` (`rig sync`), `dehyphen.py` / `dehyphen_sweep.py` (`rig text dehyphen`), `debate.ps1` (`rig ai debate`), and `chrome_cpu_profile.py` (`rig diag chrome`).
+Retired scripts absorbed into `rig` (`~\bin\rig.exe`): `sync.ps1` (`rig sync`), `dehyphen.py` / `dehyphen_sweep.py` (`rig text dehyphen`), `debate.ps1` (`rig ai debate`), and `chrome_cpu_profile.py` (`rig diag chrome`).
 
 ## Settings Highlights
 

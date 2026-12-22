@@ -31,7 +31,7 @@
 - When repeated small fixes expose related failures, stop the patch and rerun cycle. Record the symptoms in the existing todo, group them under their shared design or authority issue, update the existing plan, and implement the coherent change before another full acceptance run.
 - For repository claims, verify the source and cite the file and line. If evidence is unavailable, say that there is not enough information to assess it.
 - CI does every build, check and test: push, then read the CI run. Never run `cargo` on this PC.
-- Use `rig` (`C:\Users\Abix\bin\rig.exe`) for installing and running CI's builds, swaps, releases, diagnostics, security, backups, sync, git, clean, 3D, media, RE, and text hygiene (see `~/.agents/skills/rig/SKILL.md`).
+- Use `rig` (`~\bin\rig.exe`) for installing and running CI's builds, swaps, releases, diagnostics, security, backups, sync, git, clean, 3D, media, RE, and text hygiene (see `~/.agents/skills/rig/SKILL.md`).
 - Use concise lowercase commit messages. Do not add `Co-Authored-By`. Push every completed verified commit immediately.
 - Use ASCII in code, written files, and commit messages. Unicode is allowed in terminal output.
 

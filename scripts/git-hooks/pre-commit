@@ -22,9 +22,7 @@ if [ -z "$RIG" ]; then
         RIG="$(command -v rig)"
     else
         for candidate in \
-            "$HOME/bin/rig.exe" \
-            "/c/Users/Abix/bin/rig.exe" \
-            "C:/Users/Abix/bin/rig.exe"
+            "$HOME/bin/rig.exe"
         do
             if [ -f "$candidate" ]; then
                 RIG="$candidate"

@@ -1,7 +1,8 @@
 ---
 name: orchestrator
 description: "Orchestrating several Claude sessions: planning the day from onelog, handing out work, checking reports, /mygoal. Use when this session orchestrates or directs another."
-version: "2.1"
+metadata:
+  version: "2.2"
 ---
 # Orchestrator
 

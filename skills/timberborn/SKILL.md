@@ -395,7 +395,7 @@ Release: `python release.py` (build + ZIP) or `python release.py --release` (+ t
 4. Check `docs/steam-workshop-description.txt` and `docs/getting-started.md` for stale command examples
 5. Grep for old endpoint names across all docs to catch stragglers
 
-Mods folder: `C:\Users\Abix\Documents\Timberborn\Mods\Timberbot\`
+Mods folder: `~\Documents\Timberborn\Mods\Timberbot\`
 Game DLLs: `C:\Games\Steam\steamapps\common\Timberborn\Timberborn_Data\Managed`
 
 ## Referenced DLLs

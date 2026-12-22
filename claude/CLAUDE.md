@@ -44,7 +44,7 @@
 - NEVER emit filler commands to wait (echo ticks, sleeps, repeated calls). If output is missing, say so once.
 - NEVER take screenshots of the operator's computer.
 - CI does every build, check and test: push, then read the CI run. NEVER run `cargo` on this PC.
-- Use `rig` (`C:\Users\Abix\bin\rig.exe`) for installing and running CI's builds, swaps, releases, diagnostics, security, backups, sync, git, clean, 3D, media, RE, and text hygiene.
+- Use `rig` (`~\bin\rig.exe`) for installing and running CI's builds, swaps, releases, diagnostics, security, backups, sync, git, clean, 3D, media, RE, and text hygiene.
 
 ## Git and files
 

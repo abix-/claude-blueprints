@@ -1,8 +1,8 @@
 ---
 name: onelog
 description: "onelog, the operator's notebook (todo rows, daily page, changelog). Use to note, look up or track anything, and when starting or finishing work; covers /todo, /changelog and /done."
-user_invocable: true
-version: "3.4"
+metadata:
+  version: "3.5"
 ---
 # onelog
 

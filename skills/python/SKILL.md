@@ -12,8 +12,8 @@ no virtualenvs**. Real CPython on the machine, used directly.
 
 | Command | Path | Works |
 |---------|------|-------|
-| `python` | `C:/Users/Abix/AppData/Local/Programs/Python/Python312/python` | Yes |
-| `py` | `C:/Users/Abix/AppData/Local/Programs/Python/Launcher/py` | Yes |
+| `python` | `~/AppData/Local/Programs/Python/Python312/python` | Yes |
+| `py` | `~/AppData/Local/Programs/Python/Launcher/py` | Yes |
 | `python3` | Symlink to Python312 (was Store shim, fixed 2026-03-06) | Yes |
 
 **Version:** Python 3.12.10. **No virtualenv.** Scripts import what's

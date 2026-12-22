@@ -772,7 +772,7 @@ Know what each std type costs. Pick deliberately.
 
 ## Building, checking, installing & running (`rig`)
 
-**`rig` (`C:\Users\Abix\bin\rig.exe`, repo [`abix-/rig`](https://github.com/abix-/rig)) is the single canonical build/check/install/run CLI across all repos.**
+**`rig` (`~\bin\rig.exe`, repo [`abix-/rig`](https://github.com/abix-/rig)) is the single canonical build/check/install/run CLI across all repos.**
 When a repo has a `rig.toml`, use `rig` instead of inventing `cargo build`, PowerShell copy scripts, or `build.py` invocations:
 
 - `rig check` and `rig build` compile on this PC: use them only when the operator asks. `rig install`, `swap`, `restart`, `run` and `dist` download the version CI built for the checked-out commit; `--local` compiles instead.
@@ -784,7 +784,7 @@ When a repo has a `rig.toml`, use `rig` instead of inventing `cargo build`, Powe
 - `rig stop [target]`: gracefully closes the running target or host game process(es).
 - `rig run [target]` / `rig test [target]` / `rig dist [target]` / `rig release [target]` / `rig uninstall [target]` / `rig task <name> [args]`: detached launch + HTTP `health_url` wait, live `nextest` without stopping the running app, zip or standalone-dir dist packaging, tag + GitHub release, clean mod removal, and named repo tasks (`--reinstall-loader` refreshes UE4SS/MelonLoader).
 - `rig lock -- <cmd>`: drop-in replacement for `k3sc cargo-lock` using the same `.cargo-build.lock`.
-- `rig status` / `rig doctor [--all]`: checks toolchain availability, validates every `rig.toml`, and flags stale or missing binaries in `C:\Users\Abix\bin`.
+- `rig status` / `rig doctor [--all]`: checks toolchain availability, validates every `rig.toml`, and flags stale or missing binaries in `~\bin`.
 - Cross-repo invocation: `rig -p <project> <verb>` or `rig -C <dir> <verb>`; pass `--dry-run` or `--json` for machine-readable output (exit codes: `0` ok, `1` fail, `2` usage, `3` locked/`refuse`, `124` stall).
 - CI compiles, checks and tests every push. Never run `cargo` locally, not even one test or a check (see the rig skill, Builds and CI).
 

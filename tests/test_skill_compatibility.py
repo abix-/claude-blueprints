@@ -16,7 +16,7 @@ def skill_files():
 
 class SkillCompatibilityTests(unittest.TestCase):
     def test_known_user_skills_are_repository_authoritative(self):
-        for name in {"authority-audit", "cleanup", "horsey"}:
+        for name in {"authority-audit", "horsey"}:
             with self.subTest(name=name):
                 self.assertTrue((ROOT / "skills" / name / "SKILL.md").is_file())
         self.assertTrue(
