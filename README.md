@@ -127,7 +127,6 @@ All skills use directory format: `skills/<name>/SKILL.md`.
 | [outworld-station](skills/outworld-station/) | Outworld Station modding (UE5.4 + UE4SS, Rust) |
 | [schedule1](skills/schedule1/) | Schedule 1 modding (IL2CPP + MelonLoader + Harmony, C#) |
 | [timberborn](skills/timberborn/) | Timberbot mod development (C# + Python) |
-| [/timberbot](skills/timberbot/) | Timberborn gameplay client |
 | [/timberbot-release](skills/timberbot-release/) | Release Timberbot to GitHub and Steam Workshop |
 
 ### Other Projects
@@ -176,7 +175,10 @@ The GitHub issue skills (`/issue`, `/n`, `/review`, `/approve`, `/reject`) are d
 
 | Skill | Description |
 |-------|-------------|
-| [/1note](skills/1note/) | Read and search OneNote notebooks via COM interop |
+| [/ctop](claude/skills/ctop/) | Dashboard of k3s agent pods, GitHub issue status, and cluster health |
+| [/done](claude/skills/done/) | Finish feature work in Endless: docs, changelog, commit, push |
+
+`/1note` (OneNote reader) and the empty `/timberbot` are retired: [archive/skills](archive/skills/).
 
 ## Hooks
 
@@ -190,7 +192,6 @@ The GitHub issue skills (`/issue`, `/n`, `/review`, `/approve`, `/reject`) are d
 | Script | Description |
 |--------|-------------|
 | [google_search.py](scripts/google_search.py) | Headless Google search helper |
-| [1note.ps1](scripts/1note.ps1) | OneNote COM reader (used by `/1note`) |
 
 Retired scripts absorbed into `rig` (`C:\Users\Abix\bin\rig.exe`): `sync.ps1` (`rig sync`), `dehyphen.py` / `dehyphen_sweep.py` (`rig text dehyphen`), `debate.ps1` (`rig ai debate`), and `chrome_cpu_profile.py` (`rig diag chrome`).
 

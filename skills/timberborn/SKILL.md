@@ -1,10 +1,10 @@
 ---
 name: "timberborn"
-description: "Timberbot mod DEVELOPMENT. Use when writing C# mod code, Python client code, tests, or docs. Not for playing the game. Use /timberbot for gameplay."
+description: "Timberbot mod DEVELOPMENT. Use when writing C# mod code, Python client code, tests, or docs. Not for playing the game. For gameplay, read docs/timberbot.md in the Timberborn repo."
 ---
 # Timberbot Development
 
-This skill is for DEVELOPING the Timberbot mod (C# code, Python client, tests, docs, releases). It is NOT for playing the game. For gameplay, use the `/timberbot` skill instead.
+This skill is for DEVELOPING the Timberbot mod (C# code, Python client, tests, docs, releases). It is NOT for playing the game. For gameplay, read `docs/timberbot.md` in the Timberborn repo instead.
 
 ## Project Layout
 
@@ -328,14 +328,14 @@ timberbot.py debug target:get path:$.AllComponents.[20].Overridable
 - Power: transfers through adjacent buildings only, paths don't conduct
 - Never reimplement game validation manually. Use game-native services (PreviewFactory, PlantingAreaValidator, etc.)
 
-## Timberbot Skill Maintenance
+## Gameplay Reference Maintenance
 
-The `timberbot` skill (`docs/timberbot.md` in its repo) is a **game reference**, not a strategy guide.
+`docs/timberbot.md` in the Timberborn repo is a **game reference**, not a strategy guide.
 
 **Design principles:**
 - Facts only. No behavioral directives (no NEVER/ALWAYS/MUST/CRITICAL). State what IS true, not what to do
-- The skill empowers play through knowledge, not by constraining behavior
-- Goals come from the user prompt, not the skill
+- The reference empowers play through knowledge, not by constraining behavior
+- Goals come from the user prompt, not the reference
 - No content duplication. The API table is the single source for method syntax
 
 **Content categories:**
@@ -346,16 +346,12 @@ The `timberbot` skill (`docs/timberbot.md` in its repo) is a **game reference**,
 
 **Faction awareness is critical.** Folktails and Iron Teeth have different buildings, crops, food chains, wellbeing needs, power sources, and population mechanics. Every section that varies by faction must cover both. A wrong prefab name (e.g. "FarmHouse.Folktails" which doesn't exist) wastes an entire game turn.
 
-**When updating the timberbot skill:**
-1. Edit the authoritative repo file (`docs/timberbot.md`) first
-2. Update the shared `timberbot` skill in claude-blueprints through a reviewed change
-3. New API endpoints: add to the API quick reference table
-4. New error codes: add to the Error codes table with code prefix and meaning
-5. New game mechanics: add under "Game mechanics" section as facts
-6. Error format changes: keep the Error codes section in sync with `TimberbotJw.Error()` output format
-7. Grep for behavioral language (`NEVER|ALWAYS|MUST|CRITICAL|Do NOT|Should`) and convert to factual statements
-
-**Keep in sync:** the Timberbot repo is authority. Installed skills are generated copies from claude-blueprints.
+**When updating `docs/timberbot.md`:**
+1. New API endpoints: add to the API quick reference table
+2. New error codes: add to the Error codes table with code prefix and meaning
+3. New game mechanics: add under "Game mechanics" section as facts
+4. Error format changes: keep the Error codes section in sync with `TimberbotJw.Error()` output format
+5. Grep for behavioral language (`NEVER|ALWAYS|MUST|CRITICAL|Do NOT|Should`) and convert to factual statements
 
 ## API Rules
 
@@ -394,7 +390,6 @@ Release: `python release.py` (build + ZIP) or `python release.py --release` (+ t
    - `docs/api-reference.md` (full endpoint docs with request/response)
    - `docs/timberbot.md` (API quick reference table)
    - `docs/features.md` (feature matrix row)
-   - the `timberbot` skill (gameplay skill API table)
    - the `timberborn` skill (dev skill endpoint table)
 3. For new response fields (like `flooded` on find_placement), verify the api-reference response table includes them
 4. Check `docs/steam-workshop-description.txt` and `docs/getting-started.md` for stale command examples

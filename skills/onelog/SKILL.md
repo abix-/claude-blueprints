@@ -833,8 +833,8 @@ Never open `private/`. Secrets belong in a password manager, not here.
 
 ## OneNote migration
 
-Pages are imported from OneNote's own page XML, never from the `1note`
-skill's text output (which drops times, formatting and positions). Export
+Pages are imported from OneNote's own page XML, never from the retired
+`1note` skill's text output (which drops times, formatting and positions). Export
 with `tools/export-onenote.ps1` (Windows PowerShell 5.1, not pwsh), then
 `onelog-import onenote <export folder> <section folder>`, which converts,
 writes, reads back and proves every page, and never overwrites one. It is an

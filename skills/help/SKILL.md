@@ -48,7 +48,6 @@ The GitHub issue skills (`/issue`, `/n`, `/review`, `/approve`, `/reject`) are d
 |---------|-------------|-------------|
 | `/rtfm` | Search for existing solutions before building | Before writing new code |
 | `/simplify` | Review changed code for reuse, quality, efficiency | After writing code, before commit |
-| `/1note` | Read and search OneNote notebooks | Need info from OneNote |
 
 ## Meta & Config
 
