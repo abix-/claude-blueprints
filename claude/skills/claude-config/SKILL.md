@@ -532,7 +532,7 @@ commands should never prompt.
 
 - Allowlist patterns live in `permissions.allow` in the project
   `.claude/settings.json` (or the user settings for machine-wide tools).
-  Format: `Bash(rg *)`, `Bash(git status)`, `Bash(k3sc cargo-lock *)`,
+  Format: `Bash(rg *)`, `Bash(git status)`, `Bash(rig status *)`,
   `mcp__server__tool`.
 - Mine the transcripts for what actually prompted (see Session transcripts
   below), then add the read-only ones by frequency. Guessing the list adds

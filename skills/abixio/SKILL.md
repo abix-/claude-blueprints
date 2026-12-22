@@ -218,12 +218,12 @@ These items from the kovarex review have landed; do not regress:
 
 ## Build + run
 
-ALWAYS use `k3sc cargo-lock` (the project's cargo wrapper);
-the applicable global instructions forbid bare `cargo`.
+CI builds and tests every push; never compile locally (see the
+rig skill, Builds and CI).
 
 ```bash
-# build (from abixio repo root)
-k3sc cargo-lock build --release
+# install the version CI built for the checked-out commit
+rig -p abixio install
 
 # run single node, two disks
 abixio --listen 127.0.0.1:10000 --volumes /path/data{1...2}
@@ -324,7 +324,7 @@ Pre-run guards: wipe `--tmp-dir` contents + check free space
 
 - Public repo. Generic content: no machine-specific paths, no
   user-identifiable seeds.
-- Always `k3sc cargo-lock` (never bare `cargo`).
+- CI builds and tests; never run `cargo` locally.
 - Always read the authoritative `docs/<subject>.md` before
   changing that subject; the docs are the spec.
 - The todo on the `abixio` page in onelog carries the priority list (kovarex review +

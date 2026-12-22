@@ -28,8 +28,8 @@ specifics live in the repo's docs/eufy-solocam-s220.md, not here.
 ## Run
 
     npx eufy-security-server -c config.json -H 127.0.0.1
-    k3sc cargo-lock build --release -p eufy-capture --bin eufy-capture
-    ./target/release/eufy-capture.exe --ui --zone "<label>:x,y,w,h" ...
+    rig -p eufy install
+    eufy-capture --ui --zone "<label>:x,y,w,h" ...
 
 - Bind 127.0.0.1 EXPLICITLY: default "localhost" binds IPv6-only.
 - ffmpeg on PATH is required (remux, clips, thumbnails, detection
@@ -39,9 +39,8 @@ specifics live in the repo's docs/eufy-solocam-s220.md, not here.
   PATH for EVERY run of the binary once the UI/player is linked in,
   headless modes included. Missing DLLs = instant silent exit, zero
   output. Builds need PKG_CONFIG_PATH=<gst-root>/lib/pkgconfig.
-- Build via `k3sc cargo-lock`; the repo pins its own target-dir in
-  .cargo/config.toml (without it the binary lands in the shared
-  cache and gets lost).
+- CI builds it; `rig -p eufy install` installs that build. Never
+  compile locally.
 
 ## Camera P2P doctrine (hard-won, do not relearn)
 

@@ -28,11 +28,13 @@ description: "Bevy 0.18 ECS patterns for the Endless colony sim. Use when writin
 
 ## Build & Run
 ```bash
-# run builds automatically before launching
-k3sc cargo-lock run --release --manifest-path /c/code/endless/rust/Cargo.toml 2>&1
-# Tracy profiler support (connect with Tracy GUI while running):
-k3sc cargo-lock run --release --manifest-path /c/code/endless/rust/Cargo.toml --features tracy 2>&1
+# install and start the version CI built for the checked-out commit
+rig -p endless run
 ```
+
+CI does every build; never compile on this PC (see the rig skill, Builds and
+CI). A Tracy profiler build is the `tracy` cargo feature; CI does not build
+one yet, so ask before profiling with it.
 
 ## BRP (Bevy Remote Protocol)
 

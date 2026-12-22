@@ -173,12 +173,15 @@ claude-blueprints.
       the game, and moves it only with `step`, never by waiting.
 - [ ] Each test fails when it cannot play what it tests. It never returns
       early as passed.
-- [ ] Run `pwsh -NoProfile -File scripts/build.ps1 queue <test files>` and
-      see every new test FAIL. Paste the run lines.
+- [ ] Push them, let CI build them, run them against the game with
+      `rig -p topside task queue <test files>` and see every new test FAIL.
+      Paste the run lines. CI builds, this PC only runs: until the rig todo row
+      "Build tests that need the running game in CI and run them on this PC" is
+      done, tell the operator the tests cannot run yet; never compile here.
 - [ ] Commit and push the tests before the goal starts, so a change to a
       test shows in the judge's changes.
 - [ ] Give the operator the goal in one sentence and the finish check:
-      `pwsh -NoProfile -File scripts/build.ps1 queue <test files>`.
+      `rig -p topside task queue <test files>`.
 
 ### While the goal runs
 
@@ -186,8 +189,8 @@ claude-blueprints.
       order, the rules above. One step at a time.
 - [ ] Before each change, the writer reads the code that does it and sends
       the cause with file:line. No change on a guess.
-- [ ] After each step, the writer rebuilds and launches the game
-      (`build.ps1 run`), runs `build.ps1 queue <test files>`, and sends the
+- [ ] After each step, the writer pushes, waits for CI, starts that build
+      (`rig -p topside run`), runs the queue on the test files, and sends the
       pasted run lines and each failed test's output.
 - [ ] Check every report yourself before answering: `logs/queue.log`, the
       test files, `git log` on `origin/main`.
@@ -199,8 +202,8 @@ claude-blueprints.
 
 ### Done
 
-- [ ] The game is rebuilt from the latest commit and running.
-- [ ] `build.ps1 queue <test files>` passes on it: every test passed through
+- [ ] The game running is CI's build of the latest commit.
+- [ ] `rig -p topside task queue <test files>` passes on it: every test passed through
       the endpoint. Paste the run lines.
 - [ ] That commit is pushed.
 - [ ] Each finished todo row checked with `todo_check`, with its proof (the

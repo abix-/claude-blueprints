@@ -43,15 +43,17 @@ Reason: tests run against KNOWN-FRESH state. Attached runs inherit whatever stat
 
 Never inject `horsey-inject.exe` ad hoc into a game the user already launched; that stacks duplicate overlays and breaks state. Always go through `horsey-play` (for free-play sessions) or `common::launch()` (for tests).
 
+**Builds:** CI only (operator 2026-12-22). CI compiles the mod and its tests, and this PC only runs them against the game. modforge is not on git.internal yet, so it has no CI, and rig cannot fetch test programs yet: until the todo rows "Move the public repos to git.internal and mirror them to GitHub" (plombir-git) and "Build tests that need the running game in CI and run them on this PC" (rig) are done, new builds and live tests wait. Say so instead of compiling here. The cargo commands below name what gets built and run.
+
 **The easy button (for free-play sessions, NOT tests):**
 ```
-k3sc cargo-lock run -p horsey-mod --bin horsey-play --release
+cargo run -p horsey-mod --bin horsey-play --release
 ```
 Builds release, kills any running Horsey, Steam-launches, injects, `mem::forget`s the handle so the game stays up.
 
 **Test invocation pattern:**
 ```
-k3sc cargo-lock test -p horsey-mod --test <name> --release -- --test-threads=1 --nocapture
+cargo test -p horsey-mod --test <name> --release -- --test-threads=1 --nocapture
 ```
 No `MODFORGE_ATTACH`. No `MODFORGE_SKIP_BUILD`. Let the harness do its job.
 
@@ -63,7 +65,7 @@ Env knobs (use sparingly):
 
 **Hot-reload is NOT used.** `--reload` is crash-prone; canonical loop is full relaunch.
 
-**Single cargo at a time.** Use `k3sc cargo-lock`. Tests run with `--test-threads=1` because there's a single game process.
+**One test at a time.** Tests run with `--test-threads=1` because there's a single game process.
 
 ## Address resolution discipline
 
@@ -189,7 +191,7 @@ Findings worth keeping:
 5. **THE GAME ALWAYS AUTO-LOADS THE SAVE ON LAUNCH. NO EXCEPTIONS.** Steam launch -> save auto-loads -> player spawns in the truck on the world map. ALWAYS. Every time. Do not ask the user "is the save loaded", do not gate on "wait for save", do not propose a Continue-button click flow. If `gamestate::ptr()` returns 0 after a fresh launch, the problem is NEVER "save didn't load". It is ALWAYS one of: (a) the GAMESTATE_PTR resolver is broken for the current build, (b) the hint_tolerance rejects a valid drifted slot, or (c) a different resolver bug. Diagnose THAT, do not blame the user's save flow. The user has corrected this exact wrong assumption many times. DO NOT use `MODFORGE_ATTACH=1` to dodge a relaunch; relaunch is the contract.
 6. **Vanilla genome is DIPLOID.** Always write BOTH banks (`+0x2b8` and `+0x3a8`); render samples the paired bank. CRISPR decomp = ground truth. See `docs/HORSE-PLACES.md` + memory `feedback_decomp_first`.
 7. **L2 PostMessage clicks don't register.** Engine polls `GetAsyncKeyState`; favor L1 or L3 for clicks. See `docs/input-surface.md`.
-8. **One cargo at a time.** Always `k3sc cargo-lock`. Tests need `--test-threads=1`.
+8. **One test at a time.** Tests need `--test-threads=1`.
 
 ## DLL deployment (proxy `steam_api64.dll`)
 
@@ -317,7 +319,7 @@ Cross-game proof: `grounded2-mod` adopted `TargetRegistry` (B6 starter).
 - `tests/research_*.rs`. Generic env-driven probes layered on `modforge::research` helpers.
 - `tests/hk1_*.rs`. Shift-click transfer research probes (path currently pivoted to synthetic input).
 
-Run a SINGLE test: `k3sc cargo-lock test -p horsey-mod --test <name> -- --nocapture --test-threads=1`.
+Run a SINGLE test (see Builds above): `cargo test -p horsey-mod --test <name> -- --nocapture --test-threads=1`.
 
 ## Crash diagnosis
 
@@ -379,5 +381,5 @@ Open blockers for "add content and see it in game" (see todo):
 
 ## Build and Reverse Engineering (`rig`)
 
-- Build and launch/inject under the cargo lock via `rig -p modforge lock -- cargo run -p horsey-mod --bin horsey-play --release` (or `rig -p modforge lock -- cargo build -p horsey-mod --release` for `horsey.dll` and `horsey-inject`).
+- CI builds `horsey.dll`, `horsey-inject` and `horsey-play` once modforge has CI; never compile here (see Builds above).
 - Binary and Ghidra decompilation pipelines use `rig re`: `rig re info <exe> [--imports] [--exports] [--strings]`, `rig re decompile <exe> --out <dir>`, `rig re split|search|classify|structs <all_functions.c>`, and `rig re diff <save_a> <save_b>`.

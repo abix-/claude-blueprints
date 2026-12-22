@@ -1,17 +1,16 @@
 ---
 name: "dist"
-description: "Build release and package Endless for distribution"
+description: "Package Endless for distribution from the version CI built"
 ---
-Build a release binary and package it with assets/shaders into a zip.
+Package the version of Endless that CI built for the checked-out commit.
 
 ```bash
-k3sc cargo-lock build --release --manifest-path /c/code/endless/rust/Cargo.toml 2>&1
+rig -p endless dist
 ```
 
-If build succeeds, package:
+rig downloads that commit's build and packages it. It compiles nothing here.
+If there is no build for the commit, CI is not green yet, or Endless has not
+been moved to git.internal (see the `plombir-git` todo in onelog): say which,
+and stop. Never compile on this PC to get around it.
 
-```bash
-rm -rf /c/code/endless/dist && mkdir -p /c/code/endless/dist/Endless/assets /c/code/endless/dist/Endless/shaders && cp /c/code/endless/rust/target/release/endless.exe /c/code/endless/dist/Endless/ && cp /c/code/endless/assets/*.png /c/code/endless/dist/Endless/assets/ && cp /c/code/endless/shaders/*.wgsl /c/code/endless/dist/Endless/shaders/ && cd /c/code/endless/dist && rm -f Endless.zip && powershell.exe -NoProfile -Command "Compress-Archive -Path 'C:\code\endless\dist\Endless' -DestinationPath 'C:\code\endless\dist\Endless.zip'" && ls -lh Endless.zip
-```
-
-Report build errors if any. Confirm zip size and location (`C:\code\endless\dist\Endless.zip`).
+Report the zip's size and location.

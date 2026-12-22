@@ -59,6 +59,9 @@ Never open a parallel plan, status, or scores file. Update the owning place.
    horde, quality, upgrade, scavenge, storyteller, and so on).
 2. Deploy with `rig -p modforge install survivalist-mod` (or
    `rig -p modforge swap survivalist-mod` / `--hot` for hot-reloadable changes).
+   Both install the version CI built; never compile here. modforge has no CI
+   until it is on git.internal (see the `plombir-git` todo in onelog), so new
+   builds wait until then.
 3. The operator drives the game and reports: "game closed", "loaded",
    "redeploy". Say plainly which of those the change needs. Quit to menu does
    NOT unload mod DLLs; only a story switch does, so a full restart is the

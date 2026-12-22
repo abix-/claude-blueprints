@@ -4,15 +4,11 @@ description: "Check Rust compiler errors and runtime logs"
 ---
 Debug the Endless Bevy project:
 
-1. Check for compiler errors:
-```bash
-k3sc cargo-lock check --manifest-path /c/code/endless/rust/Cargo.toml 2>&1
-```
+1. Check for compiler errors: push, then read the CI run of that commit. CI
+   compiles; never compile on this PC (see the rig skill, Builds and CI).
 
-2. If build succeeds, run and capture output:
-```bash
-timeout 3 k3sc cargo-lock run --release --manifest-path /c/code/endless/rust/Cargo.toml 2>&1 || true
-```
+2. If CI is green, start the version it built with `rig -p endless run` and
+   read the game's log output.
 
 3. Look for:
 - Rust compiler errors (fix in source)

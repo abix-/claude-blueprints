@@ -799,8 +799,8 @@ All of these mean: do not delete yet. Re-run VERIFY first.
 After completing feature work in endless: update docs, commit, push, and check
 the todo row.
 
-1. **Run clippy**: `k3sc cargo-lock clippy --manifest-path
-   /c/code/endless/rust/Cargo.toml 2>&1`. Fix any warnings before proceeding.
+1. **Read the CI run** of the pushed work (it runs clippy and the tests). Fix
+   any errors or warnings before proceeding. Never compile on this PC.
 2. **Identify changed files**: Run `git diff --name-only` and
    `git diff --cached --name-only` to see what changed.
 3. **Read docs/README.md**: Find which architecture doc(s) cover the changed

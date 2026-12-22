@@ -89,7 +89,7 @@ skills. Then, before acting:
 Before any repository command or edit: resolve every path with `rg --files`;
 resolve every command, API, function, test location, and hook permission from
 current source and governing documents; never guess repository details. Stay
-on the approved command surface: `k3sc cargo-lock`, `git`,
+on the approved command surface: `rig`, `git`,
 `pwsh -NoProfile -File`, and the dedicated file tools. `taskkill`, `tasklist`,
 direct test-executable paths, shell pipe loops, and other ad-hoc process
 commands each raise a permission prompt the operator must answer (measured
@@ -743,7 +743,8 @@ python scripts/wasted_rows.py <file-or-assembled-hexagon>.json [--box X0 X1 Y0 Y
 
 - Every design doc's "Proof: what tests validate this doc" table is
   generated from the test module's `///` doc comments by
-  `k3sc cargo-lock run --bin design-docs`. Hand-editing rows makes the
+  the `design-docs` program (`rig -p factoriobot install design-docs`
+  installs CI's build of it, then run it). Hand-editing rows makes the
   sync gates red and lies until regeneration.
 - A `#[cfg(any())]`-disabled test STILL generates a CODE-VERIFIED row
   (the generator reads source text), which is a standing lie. Never
@@ -767,7 +768,7 @@ python scripts/wasted_rows.py <file-or-assembled-hexagon>.json [--box X0 X1 Y0 Y
 ## Commands
 
 - There is NO build.ps1 (removed; stale references cost a real session
-  2026-07-31). Use `rig -p factoriobot build|check|install` for build/check/install, and `restart.ps1` for Factorio save/checkpoint restart: it stops the watch,
+  2026-07-31). CI builds, checks and tests every push; `rig -p factoriobot install` installs CI's build, and `restart.ps1` for Factorio save/checkpoint restart: it stops the watch,
   runs the luacheck gate (the `lua_check::` tests in the library test binary:
   every Lua chunk Rust composes plus `mod/factoriobot/control.lua`, same
   luacheck binary as jbot: `%USERPROFILE%\Downloads\Programs\luacheck.exe` or
@@ -778,9 +779,9 @@ python scripts/wasted_rows.py <file-or-assembled-hexagon>.json [--box X0 X1 Y0 Y
   otherwise); without that switch the mailbox has no wire and the bot sees no
   game. `-BuildOnly` stops after install without launching the game or watch. NEVER hand-copy the exe: a
   running watch locks it and `restart.ps1` (or `rig -p factoriobot stop`) owns stopping the watch.
-- Tests only: `rig -p factoriobot check` or `rig lock -- cargo test`, never bare cargo.
+- Tests run in CI: push and read the run. Never run `cargo` locally.
 - Per-test timing and the 10-second rule (operator-locked 2026-08-15):
-  `k3sc cargo-lock nextest run --test all` prints every test's
+  `cargo nextest run --test all` prints every test's
   wall-clock time and CANCELS any test over 10 seconds as a failure
   (`.config/nextest.toml`, slow-timeout, one framework rule for every
   test, no per-test attributes). A test that needs more than 10
@@ -794,7 +795,9 @@ python scripts/wasted_rows.py <file-or-assembled-hexagon>.json [--box X0 X1 Y0 Y
   game picture (the opening game test and the collect-job test), so
   "the suite takes minutes" always meant those two, and cargo test
   hid that behind one silent run.
-- Live tests, game must be hosted: `k3sc cargo-lock test -- --ignored`
+- Live tests (`tests/all/live.rs`, game must be hosted): CI builds them, this
+  PC only runs them. rig cannot do that yet (rig todo row "Build tests that
+  need the running game in CI and run them on this PC"); until then they wait.
 - CLI: `factoriobot ping | status | problems | next | diagnose | runs
   list|compare | watch`. Default address 127.0.0.1:27015. `problems` is the
   one-shot six-loop health check, `next` is the deterministic

@@ -1,22 +1,17 @@
 ---
 name: "test"
-description: "Build, launch with --autostart, verify via endless-cli, write findings doc"
+description: "Launch the CI build of Endless with --autostart, verify via endless-cli, write findings doc"
 ---
-Build and verify the Endless game through endless-cli (BRP wrapper, in PATH).
+Verify the Endless game through endless-cli (BRP wrapper, in PATH).
 
 ## Steps
 
-1. **Build release**:
-```bash
-k3sc cargo-lock build --release --manifest-path /c/code/endless/rust/Cargo.toml 2>&1
-```
-If build fails, stop and report errors.
+1. **Read the CI run** of the pushed commit. If it is not green, stop and
+   report its errors. Never compile on this PC.
 
-2. **Launch game with --autostart** (background + PID):
+2. **Install that build and launch it with --autostart**:
 ```bash
-/c/code/endless/rust/target/release/endless.exe --autostart &
-GAME_PID=$!
-echo "Game PID: $GAME_PID"
+rig -p endless run -- --autostart
 ```
 
 3. **Wait for BRP to come up** (poll until responsive, ~15s timeout):

@@ -775,17 +775,18 @@ Know what each std type costs. Pick deliberately.
 **`rig` (`C:\Users\Abix\bin\rig.exe`, repo [`abix-/rig`](https://github.com/abix-/rig)) is the single canonical build/check/install/run CLI across all repos.**
 When a repo has a `rig.toml`, use `rig` instead of inventing `cargo build`, PowerShell copy scripts, or `build.py` invocations:
 
+- `rig check` and `rig build` compile on this PC: use them only when the operator asks. `rig install`, `swap`, `restart`, `run` and `dist` download the version CI built for the checked-out commit; `--local` compiles instead.
 - `rig check [target]`: runs declared gates (`clippy -D warnings`, tests, `android-ndk`, `dylint`, `wasm32`) under `.cargo-build.lock` + Win32 Job Object stall watchdog.
 - `rig build [target]`: builds via Cargo JSON artifact resolution (or `mod` + `dotnet` shim, `wasm-pack`, `android-ndk`, `go`, `dylint`) with logs in `logs/rig-build.log`.
-- `rig install [target]`: builds (unless `--no-build`), enforces Windows lock policy (`stop` exact-path, `refuse` exit `3`, `self-swap`, or `--hot` `.gen<N+1>.dll`), copies sidecars/PDBs, updates Start Menu `.lnk` and UE4SS `mods.txt`.
-- `rig restart [target]`: builds, verifies `verify_marker`, gracefully closes host/app (`WM_CLOSE`, then force kill fallback), cold-installs (wiping stale `.gen*`/`main-new.dll`), launches (exe or `steam://rungameid/<id>`), and waits for `health_url` (`GET` or `POST` JSON ping).
+- `rig install [target]`: gets CI's build, enforces Windows lock policy (`stop` exact-path, `refuse` exit `3`, `self-swap`, or `--hot` `.gen<N+1>.dll`), copies sidecars/PDBs, updates Start Menu `.lnk` and UE4SS `mods.txt`.
+- `rig restart [target]`: gets CI's build, verifies `verify_marker`, gracefully closes host/app (`WM_CLOSE`, then force kill fallback), cold-installs (wiping stale `.gen*`/`main-new.dll`), launches (exe or `steam://rungameid/<id>`), and waits for `health_url` (`GET` or `POST` JSON ping).
 - `rig swap [target]`: live hot-swap without stopping the host (`.gen<N+1>.dll`, UE4SS `main-new.dll`, or atomic `self-swap`).
 - `rig stop [target]`: gracefully closes the running target or host game process(es).
 - `rig run [target]` / `rig test [target]` / `rig dist [target]` / `rig release [target]` / `rig uninstall [target]` / `rig task <name> [args]`: detached launch + HTTP `health_url` wait, live `nextest` without stopping the running app, zip or standalone-dir dist packaging, tag + GitHub release, clean mod removal, and named repo tasks (`--reinstall-loader` refreshes UE4SS/MelonLoader).
 - `rig lock -- <cmd>`: drop-in replacement for `k3sc cargo-lock` using the same `.cargo-build.lock`.
 - `rig status` / `rig doctor [--all]`: checks toolchain availability, validates every `rig.toml`, and flags stale or missing binaries in `C:\Users\Abix\bin`.
 - Cross-repo invocation: `rig -p <project> <verb>` or `rig -C <dir> <verb>`; pass `--dry-run` or `--json` for machine-readable output (exit codes: `0` ok, `1` fail, `2` usage, `3` locked/`refuse`, `124` stall).
-- Raw `cargo test <single_test>` / `cargo check` remain fine for fast inner-loop coding.
+- CI compiles, checks and tests every push. Never run `cargo` locally, not even one test or a check (see the rig skill, Builds and CI).
 
 ## When in doubt
 

@@ -411,8 +411,14 @@ The deploy binary is `ueforge`'s `[[bin]]` target (no separate
 `ueforge-deploy` crate). Cargo alias is in
 `.cargo/config.toml`.
 
+It compiles on this PC unless given `--skip-build`, so do not use it to
+build: CI does every build (operator 2026-12-22). `rig -p <repo> install
+<mod>` installs CI's build. A mod in a repo that is not on git.internal
+yet, such as modforge, has no CI: its new builds wait for that move (see
+the `plombir-git` todo in onelog).
+
 ```sh
-cargo deploy install   -p <mod>        # dev iteration
+cargo deploy install   -p <mod>        # compiles, then installs
 cargo deploy package   -p <mod>        # build zip in dist/
 cargo deploy uninstall -p <mod>
 cargo deploy install   -p <mod> --skip-build

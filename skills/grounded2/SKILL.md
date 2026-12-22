@@ -236,7 +236,8 @@ grounded2-rpg does NOT own a DllMain.
 
 ## Deployed mod location
 
-After `cargo deploy install -p grounded2-rpg`, the DLL lands in
+CI does every build; never compile on this PC (see `cargo deploy` in
+the `ueforge` skill). Once installed, the DLL lands in
 the user's Grounded 2 install under
 `<game-root>/Augusta/Binaries/WinGRTS/ue4ss/Mods/Grounded2RPG/dlls/`
 (Steam) or the equivalent `WinGDK` path on Xbox. `cargo deploy`
@@ -286,7 +287,9 @@ diagnostics gated on debug builds. Built-in ops
 Integration tests in `grounded2-rpg/tests/`. Each `.rs` is one
 binary; shared client + types via `ueforge::client::Api`,
 Pester-style assertions via `ueforge::client::scenario`.
-Run pattern:
+CI builds the tests and this PC only runs them; rig cannot do that yet
+(rig todo row "Build tests that need the running game in CI and run them
+on this PC"), so until then they wait. What gets run:
 
 ```bash
 set BBP_DEBUG_PORT=17171
@@ -339,8 +342,8 @@ expectations.
 | save not loading                 | `grounded2_rpg.log` (world_loader / slot lines)     |
 | XP not awarded                   | `grounded2_rpg.log` (kill_hook, instigator)         |
 | crash / hard hang                | `grounded2_rpg.log` last lines + ueforge log line   |
-| build fails                      | cargo output, `ueforge/ue4ss/UE4SS.lib` exists?     |
-| deploy fails                     | `cargo deploy install -p grounded2-rpg` output      |
+| build fails                      | the CI job log, `ueforge/ue4ss/UE4SS.lib` exists?   |
+| deploy fails                     | the install command's output                        |
 | browser tab empty                | discovery cache not built? check init logs          |
 | hot reload didn't fire           | game window focus + `hot_reload:` watcher log line  |
 | damage skill behaves binary      | `docs/damage.md`: type_flags gate or wrong path?  |
