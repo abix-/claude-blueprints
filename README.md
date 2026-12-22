@@ -153,7 +153,6 @@ The GitHub issue skills (`/issue`, `/n`, `/review`, `/approve`, `/reject`) are d
 | Skill | Description |
 |-------|-------------|
 | [try-harder](skills/try-harder/) | Response calibration for accuracy and efficiency |
-| [/obey](skills/obey/) | Re-read the current runtime instructions and confirm compliance |
 | [/kovarex](skills/kovarex/) | Brutally honest Factorio-style project review |
 | [/rtfm](skills/rtfm/) | Search for existing solutions before building |
 | [/help](skills/help/) | List all slash commands grouped by workflow stage |

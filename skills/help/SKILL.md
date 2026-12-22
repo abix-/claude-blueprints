@@ -53,7 +53,6 @@ The GitHub issue skills (`/issue`, `/n`, `/review`, `/approve`, `/reject`) are d
 
 | Command | What it does | When to use |
 |---------|-------------|-------------|
-| `/obey` | Re-read the current runtime instructions and confirm compliance | Session start or trust verification |
 | `/learn` | Review conversation and update skills | After discovering something worth remembering |
 | `/why` | Trace why Claude made its previous response | Debug unexpected behavior |
 | `/kovarex` | Brutally honest project review | Reality check on roadmap and priorities |

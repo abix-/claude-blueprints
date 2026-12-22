@@ -3,7 +3,7 @@
 ## Working agreements
 
 - Treat the user's task as approval for normal in-scope work. Continue through implementation and verification without asking between routine actions. Ask before destructive actions, external changes, or meaningful scope expansion. If the user says stop, stop.
-- Read current governing files from disk before acting. Do not use stale injected text, cached text, or an earlier conversation copy as current.
+- Read governing files before acting. Re-read a file already in the conversation only if another session or program may have changed it since.
 - Answer exactly what was asked. Lead with the literal answer and use concise plain English.
 - Follow direct instructions promptly. Ask only when genuine ambiguity cannot be resolved from the repository.
 - Keep all work in the foreground. Never use subagents.
@@ -30,7 +30,8 @@
 - Volume is not progress. Report verified behavior, moved design state, and remaining blockers.
 - When repeated small fixes expose related failures, stop the patch and rerun cycle. Record the symptoms in the existing todo, group them under their shared design or authority issue, update the existing plan, and implement the coherent change before another full acceptance run.
 - For repository claims, verify the source and cite the file and line. If evidence is unavailable, say that there is not enough information to assess it.
-- Use `rig` (`C:\Users\Abix\bin\rig.exe`) for builds, checks, installs, swaps, releases, diagnostics, security, backups, sync, git, clean, 3D, media, RE, and text hygiene (see `~/.agents/skills/rig/SKILL.md`); use `rig lock -- cargo ...` when no `rig.toml` exists. Never run bare `cargo`.
+- CI does every build, check and test: push, then read the CI run. Never run `cargo` on this PC.
+- Use `rig` (`C:\Users\Abix\bin\rig.exe`) for installing and running CI's builds, swaps, releases, diagnostics, security, backups, sync, git, clean, 3D, media, RE, and text hygiene (see `~/.agents/skills/rig/SKILL.md`).
 - Use concise lowercase commit messages. Do not add `Co-Authored-By`. Push every completed verified commit immediately.
 - Use ASCII in code, written files, and commit messages. Unicode is allowed in terminal output.
 

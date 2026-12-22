@@ -2,4 +2,4 @@
 name: "rtfm"
 description: "Search for existing solutions before building"
 ---
-Take a deep breath. You're not the smartest engineer. Smarter engineers have solved this already. Search online, find their work, then propose an approach.
+Someone has probably solved this already. Search online, find their work, then propose an approach that names it, or say there is no prior art.

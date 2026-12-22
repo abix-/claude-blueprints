@@ -78,12 +78,6 @@ class SkillCompatibilityTests(unittest.TestCase):
                 self.assertNotIn("global CLAUDE.md", text)
                 self.assertNotIn("drives the CLI through Bash", text)
 
-    def test_obey_supports_both_runtime_instruction_files(self):
-        text = (ROOT / "skills/obey/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("~/.claude/CLAUDE.md", text)
-        self.assertIn("~/.codex/AGENTS.md", text)
-        self.assertIn("current runtime", text)
-
 
 if __name__ == "__main__":
     unittest.main()
