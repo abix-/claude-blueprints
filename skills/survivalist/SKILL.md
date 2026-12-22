@@ -12,18 +12,19 @@ the Workshop; the audience is the operator.
 
 ## Read these first, they carry the truth
 
-The repo owns the design and the status; this skill owns the procedure. One
-authoritative doc per subject, and every score lives in exactly one of them:
+The repo owns the design, onelog owns the status, and this skill owns the
+procedure. One authoritative place per subject:
 
-- `survivalist-mod/docs/status.md`. THE one place for x/10 scores, the goal,
-  the priority order, and what is up next.
+- The survivalist-mod project page in onelog. The x/10 scores, what comes next,
+  and the todo.
+- `survivalist-mod/docs/design.md`. The goal, the priority order, and the design
+  of each pillar. No scores.
 - `survivalist-mod/docs/research.md`. How to read and change the live game:
   control plane, Harmony facts, deploy facts. No scores.
 - `survivalist-mod/docs/faction-war.md`. The vision, the design decisions, and
   the game-code research behind each pillar. No scores.
-- repo `docs/todo.md`. The backlog; it points at status.md for status.
 
-Never open a parallel plan, status, or scores file. Update the owning doc.
+Never open a parallel plan, status, or scores file. Update the owning place.
 
 ## How work is chosen
 
@@ -38,7 +39,7 @@ Never open a parallel plan, status, or scores file. Update the owning doc.
 - **Focused completion (operator-locked).** Drive ONE row to 10/10 at a time:
   take the highest-priority row below 10/10, finish it, then move on. No
   jumping between rows, no inventing features that are not already decided in
-  status.md.
+  `docs/design.md`.
 - **10/10 for this mod** means it could ship to the Workshop and be used by
   1000 players for 10 years with no bug fixes, everybody happy, everything
   working. Score against that bar or do not score.
