@@ -15,6 +15,10 @@ Do **not** wait for a 2nd caller to put reusable capabilities in `pane`. Build s
 - **YES (domain-free)** -> Build directly in `C:\code\pane\pane-*` and wire Caller #1 immediately.
 - **NO (app-specific nouns)** -> Keep in the thin app wrapper.
 
+Moving existing code into `pane-*`: code used in 2 or more places goes first
+(operator 2026-12-22). That order is for migrating; new code follows the rule
+above.
+
 ## Public/Private Visibility Law (Non-Negotiable)
 
 A **PUBLIC** repo can **NEVER** depend on a **PRIVATE** repo. Dependency arrows may only point **Private -> Public**.

@@ -16,7 +16,6 @@ choices.
   nearby code that bothers you.
 - "While I'm here" is a bug source. Stop. Surface the observation,
   let the human decide.
-- Three similar lines is better than a premature abstraction.
 - Don't add backward-compat shims, feature flags, or unused public
   APIs "for later." YAGNI.
 
@@ -29,9 +28,11 @@ choices.
 - For one-shot scripts: no config files, no flags you don't need
   yet, no DI. Free functions in a single file.
 
-## DRY but not premature
+## DRY
 
-- 3+ copies of the same logic = extract. Fewer = leave it.
+- Logic used in 2 or more places is extracted into one shared place: a
+  `pane-*` crate, or for a public repo a public shared crate (see the `pane`
+  skill). Never write a second copy.
 - When extracting, do it across **every** call site in one pass.
   Don't leave half the codebase using the old form.
 - SystemParam bundles, helper structs, shared utility functions are
@@ -234,7 +235,6 @@ choices.
 
 - Excessive error handling. One layer of context is plenty.
 - Variables for single-use values.
-- Premature abstractions. Three concrete copies first.
 - Comments restating the code.
 - Magic numbers in multiple call sites. Extract a named constant.
 - "Defensive" code at internal call sites. Validate at the boundary,

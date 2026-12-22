@@ -484,11 +484,10 @@ Design consistency rules (non-optional):
 
 Required scoring doctrine:
 
-- **10/10 has one strict definition (LOCKED):** the system can run for
-  **365 continuous days** for **10 concurrent players** with **no Rust
-  updates required**. The only allowed changes are **per-player YAML
-  configuration/preferences**. Every relevant path is handled correctly, and
-  there are **ZERO known bugs**.
+- **10/10 has one strict definition everywhere (LOCKED, operator
+  2026-12-22):** it runs for **10 years**, used **daily by 1000 people**,
+  with **no updates needed other than security updates**, and has **no
+  bugs**.
 - Anything short of that bar is below 10/10.
 - **1/10** means effectively unowned / nonfunctional in intended scope.
 - Scores in between must be justified by observable evidence in that doc's
@@ -660,8 +659,9 @@ FINDINGS and current state go on the page; the remaining concrete fix steps
 stay in the todo as actionable items.
 
 **Every subsystem carries a brutal X/10 maturity rating**, as a row in the
-page's features table (`set_feature`; see Project page). 10/10 means complete:
-it needs NO updates for 10 years AND is perfect, free of ALL bugs. Anything
+page's features table (`set_feature`; see Project page). 10/10 is the one
+definition above: 10 years, 1000 people daily, no updates other than security,
+no bugs. Anything
 actively churning, missing features, or carrying a single open bug is well
 below 10. Rate honestly and low. The rating exists to show where the real risk
 is, not to flatter. Re-rate when you update that subsystem's state.

@@ -43,11 +43,12 @@
 - NEVER use subagents (Agent/Task). Do all work with direct tool calls.
 - ALWAYS use Bash for shell commands. NEVER the PowerShell tool.
 - ALWAYS edit files with Read/Edit/Write. NEVER write a repo file with python, sed, awk, heredocs or shell one-liners. Shell text tools are for reading only.
-- Use your context first. NEVER re-read what is already in the conversation.
+- Use your context first. Re-read a file already in the conversation only if another session or program may have changed it since.
 - NEVER probe a live process with ad-hoc curl, python -c or one-liners. Use the project's own tools (its MCP, ops, tests).
 - NEVER emit filler commands to wait (echo ticks, sleeps, repeated calls). If output is missing, say so once.
 - NEVER take screenshots of the operator's computer.
-- Use `rig` (`C:\Users\Abix\bin\rig.exe`) for builds, checks, installs, swaps, releases, diagnostics, security, backups, sync, git, clean, 3D, media, RE, and text hygiene; use `rig lock -- cargo ...` when no `rig.toml` exists. NEVER bare `cargo`.
+- CI does every build, check and test: push, then read the CI run. NEVER run `cargo` on this PC.
+- Use `rig` (`C:\Users\Abix\bin\rig.exe`) for installing and running CI's builds, swaps, releases, diagnostics, security, backups, sync, git, clean, 3D, media, RE, and text hygiene.
 
 ## Git and files
 
@@ -89,6 +90,6 @@ ALWAYS read the matching skill before starting; NEVER begin without it.
 
 ## Environment
 
-- Each Windows agent works in its own clone `C:\code\claude-{n}`; stay in the directory Claude starts in.
+- One copy of each repo: `C:\code\<repo>`. Never make another clone or worktree.
 - k3s pods (claude-a to claude-f) have no GPU, display or game: never run benchmarks there; flag "needs local bench".
 - Project state lives in onelog (project page Current state, todo rows, daily page), not in repo state files. Save design decisions and project state to memory, not only corrections.
