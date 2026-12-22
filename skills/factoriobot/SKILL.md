@@ -440,6 +440,12 @@ in the same documentation batch; never mark CODE-VERIFIED because code was
 written or LIVE-VERIFIED because a unit test passed. Keep only the rationale
 the statement needs; history and unfinished work go to the onelog todo.
 
+A doc that rates its subject has a "Definition of 10/10" and one table,
+`| # | Item | Score | Evidence snapshot | Top action |`, with every score as
+`X/10`. 10/10 means it runs for 10 years, used daily by 1000 people, with no
+updates needed other than security updates, and no bugs (operator
+2026-12-22). Anything short of that is below 10; rate low when uncertain.
+
 ## The shape
 
 - One Rust binary, two roles: CLI subcommands now (ping, status), long-running

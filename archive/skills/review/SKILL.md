@@ -300,7 +300,7 @@ If the PR is missing doc updates, changelog entry, or has stale docs:
 3. Add CHANGELOG.md entry if missing
 4. Commit doc updates on the PR branch before continuing review
 
-This is the same checklist as "Finishing work in endless" in the `onelog` skill. The reviewer applies it when the implementer missed it.
+This is the same checklist as the `done` skill. The reviewer applies it when the implementer missed it.
 
 If you cannot map a changed code path to an acceptance item, required doc update, regression test, benchmark, or authority-doc requirement where required, record a finding.
 
